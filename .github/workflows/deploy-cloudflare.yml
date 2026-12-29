@@ -1,0 +1,35 @@
+# Optional alternative to native Pages Git integration.
+# This workflow is manual by design until the project and repository are linked.
+name: Deploy static site via Wrangler
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate deployment configuration
+        env:
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
+          CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          test -n "$SITE_ORIGIN" || { echo "Set repository or environment variable SITE_ORIGIN."; exit 1; }
+          test -n "$CLOUDFLARE_PAGES_PROJECT" || { echo "Set CLOUDFLARE_PAGES_PROJECT to the existing Pages project."; exit 1; }
+          [[ "$CLOUDFLARE_PAGES_PROJECT" =~ ^[a-z0-9-]+$ ]] || { echo "Invalid Pages project name."; exit 1; }
+          npm run build
+          npm test
+      - name: Upload build with Wrangler
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=main
+          gitHubToken: ''

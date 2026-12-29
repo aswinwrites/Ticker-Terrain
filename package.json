@@ -1,0 +1,1 @@
+{"name":"ticker-terrain","version":"0.1.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node scripts/test.mjs","refresh:sec":"node scripts/refresh-sec.mjs","refresh:awards":"node scripts/refresh-awards.mjs"},"engines":{"node":">=20"}}
