@@ -1,3 +1,4 @@
+import {expandedCompanies,expandedLayers,expandedThemes} from './expansion.mjs';
 // Every factual metric and disclosed commercial event has a primary source and period.
 // Financials are selected historical fiscal-year snapshots, not real-time estimates.
 export const snapshotDate = '2026-12-29';
@@ -28,3 +29,10 @@ export const deals=[
  {id:'amd-openai-2025',ticker:'AMD',counterparty:'OpenAI',date:'2025-10-06',type:'Product purchase agreement',stage:'Milestone dependent',amount:null,amountLabel:'6 GW',detail:'AMD announced an agreement to support multi-generation GPU deployments with OpenAI, targeting six gigawatts of capacity. A warrant for up to 160 million AMD shares is subject to milestones.',context:'Capacity and potential sales are not an upfront dollar award. Monitor actual deployments, purchases and warrant vesting.',source:'https://ir.amd.com/financial-information/sec-filings/content/0001193125-25-230895/d28189dex991.htm',sourceLabel:'AMD 8-K exhibit'},
  {id:'rklb-sda-2025',ticker:'RKLB',counterparty:'Space Development Agency',date:'2025-12-31',dateLabel:'Reported for FY2025',type:'Government award',stage:'Disclosed contract',amount:816,amountLabel:'$816M',detail:'Rocket Lab disclosed an $816 million contract for design and manufacture of satellites for the agency’s Tracking Layer Tranche 3 program in its full-year 2025 release.',context:'The headline disclosed contract amount is not recognized revenue. The date label refers to the reporting period, not the award announcement date.',source:'https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-fourth-quarter-and-full-year-2025-financial',sourceLabel:'Rocket Lab FY2025 earnings release'}
 ];
+
+companies.push(...expandedCompanies);
+for(const t of themes)if(expandedLayers[t.id])t.layers=expandedLayers[t.id];
+themes.push(...expandedThemes);
+// Two additional annual financial snapshots, checked against the cited filings.
+Object.assign(companies.find(c=>c.ticker==='AAPL'),{coverage:'financial-snapshot',revenue:478834,period:'FY2026',end:'2026-09-26',growth:15.1,margin:48.8,segments:[['Products',355533],['Services',123301]],source:'https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm',sourceLabel:'FY2026 Form 10-K · Nov 3, 2026'});
+Object.assign(companies.find(c=>c.ticker==='MSFT'),{coverage:'financial-snapshot',revenue:331839,period:'FY2026',end:'2026-06-30',growth:17.8,margin:67.9,segments:[['Product',64696],['Service and other',267143]],source:'https://www.microsoft.com/investor/reports/ar26/index.html',sourceLabel:'Microsoft FY2026 annual report'});

@@ -8,17 +8,22 @@ permissions:
 jobs:
   stage:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Stage SEC data (requires contact email)
-        if: ${{ vars.SEC_CONTACT_EMAIL != '' }}
+        if: ${{ vars.ENABLE_SEC_REFRESH == 'true' }}
         env:
-          SEC_CONTACT_EMAIL: ${{ vars.SEC_CONTACT_EMAIL }}
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: npm run refresh:sec
+      - name: Stage 13F holdings for editor review
+        if: ${{ vars.ENABLE_SEC_REFRESH == 'true' }}
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+        run: npm run refresh:13f
       - name: Stage government award candidates
         if: always()
         run: npm run refresh:awards

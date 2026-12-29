@@ -1,0 +1,13 @@
+{
+ "retrievedAt":"2026-12-29",
+ "filings":{
+ "NVDA":[{"form":"10-Q","date":"2026-12-09","reportDate":"2026-10-25","accession":"0001045810-26-000101","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"}],
+ "AMD":[{"form":"10-K","date":"2026-02-04","reportDate":"2025-12-27","accession":"0000002488-26-000018","sourceUrl":"https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000018/amd-20251227.htm"}],
+ "AAPL":[{"form":"10-K","date":"2026-11-03","reportDate":"2026-09-26","accession":"0000320193-26-000026","sourceUrl":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"}],
+ "TSLA":[{"form":"10-Q","date":"2026-10-22","reportDate":"2026-09-30","accession":"0001628280-26-066775","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm","quarterRevenue":28046,"priorQuarterRevenue":28095}],
+ "LLY":[{"form":"10-Q","date":"2026-10-29","reportDate":"2026-09-30","accession":"0000059478-26-000108","sourceUrl":"https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm","quarterRevenue":24397,"priorQuarterRevenue":17601}],
+ "VRTX":[{"form":"10-Q","date":"2026-11-03","reportDate":"2026-09-30","accession":"0000875320-26-000291","sourceUrl":"https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/vrtx-20260930.htm"}],
+ "MSFT":[{"form":"10-Q","date":"2026-10-28","reportDate":"2026-09-30","accession":"0001193125-26-436133","sourceUrl":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"}],
+ "ISRG":[{"form":"10-K","date":"2026-02-03","reportDate":"2025-12-31","accession":"0001035267-26-000010","sourceUrl":"https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm"}]
+ }
+}

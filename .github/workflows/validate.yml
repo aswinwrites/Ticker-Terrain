@@ -16,3 +16,4 @@ jobs:
           node-version: '22'
       - run: npm run build && npm test
       - run: node --check src/site.js
+      - run: python3 scripts/test-13f.py

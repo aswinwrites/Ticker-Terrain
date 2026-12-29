@@ -1,42 +1,52 @@
 # Ticker Terrain
 
-A static-first business intelligence website for US-listed companies. Initial launch intentionally has 11 researched companies, 5 industry ecosystems and 5 verified historical commercial announcements. No live stock feeds, anonymous recommendations or fabricated financial metrics.
+A source-linked research desk for US-listed businesses: **what they do, who buys from them, and which orders, disclosures and institutional positions are publicly reported**.
 
-## Run locally
+## V2 product
 
-Requires Node 20+; no dependencies or API keys for building.
-- `npm run build` generates real, deep-linkable HTML in `dist/`.
-- `npm test` verifies data integrity, a mocked SEC annual selection case and internal links.
-- Serve `dist` with any local static server.
-- `SITE_ORIGIN=https://your-domain.com npm run build` changes all canonical and sitemap URLs.
+- 71 company profiles across 10 ecosystems: AI infrastructure, physical AI/robotics, biotech, power, space, enterprise software, quantum, cybersecurity, aerospace/defense and payments.
+- 13 reviewed annual financial snapshots, original fiscal periods/currencies, selected commercial disclosures and contextual company relationships. Other companies have qualitative profiles; numerical gaps are intentionally blank.
+- SEC filing library and archive filters for every company; 8 initial direct dated documents.
+- Four selected institutional managers and 23 source-linked 13F cash-equity positions for the September 2026 reporting quarter. Quarter-over-quarter share changes are displayed only where matching prior table rows were reviewed.
+- Curated Reddit debates and an X topic with evidence checks, plus direct platform search links. No unlicensed social scraping or fake sentiment scoring.
+- Market chart tool and click-to-load TradingView history on every company. Market prices are hosted by the widget, not retained or redistributed by Ticker Terrain.
+- Local watchlist, CSV/JSON/RSS data exports, Google Sheets IMPORTDATA formulas, opt-in user-owned Apps Script email digest.
 
-## Low-cost production plan
+## Local build
 
-Static build generation is deliberately framework-free: no runtime dependency bundle, database per page view, server costs, or market-data licence. Deploy `dist` to Cloudflare Pages or any static host. For Cloudflare Pages use the Git integration with build command `npm run build` and output `dist`. Static assets are free/unlimited under the documented Pages pricing; free tiers and provider policies can change. The direct Cloudflare connection/custom domain are not configured by this repository.
+Requires Node 20+; Node 22 recommended. No npm dependencies, API keys or database needed for the static build.
 
-Data lives in structured versioned files, with stable company ticker slugs and distinct disclosure IDs. A future catalog can move to SQLite/D1 or Postgres while preserving URLs; the build can read normalized JSON extracts. Keep private accounts/watchlists, alert emails and payment systems separate from crawlable content. The current watchlist is browser-local. Use incremental rebuilds for large catalogs; never rebuild thousands of pages for a single user visit.
+```sh
+npm run build
+npm test
+python3 scripts/test-13f.py
+```
+
+Serve `dist/` from a local static server during development. Website deployment is **Cloudflare Pages only**. GitHub main is the source of truth; see [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## Low-cost architecture
+
+Static HTML pages and versioned JSON/MJS data. Cloudflare Pages builds from GitHub; the CDN serves static assets. No hosted server, authentication database, per-visit API calls or recurring market-data API expense. Generated `dist/` stays out of GitHub. Set the actual production URL as `SITE_ORIGIN` for canonical, feeds, sitemap and Sheets formulas. Preview branches are noindex.
+
+TradingView provides its own widget data; availability and exchange delays vary. Logo.dev ticker logos can be enabled by adding the **publishable** key as `LOGO_DEV_PUBLISHABLE_KEY` in the build environment, with attribution. Without it, the site uses ticker monograms, never broken or guessed brand logos. No secret API keys in the browser. Provider permissions and pricing may change.
 
 ## Refresh and quality controls
 
-Set `SEC_CONTACT_EMAIL` to a legitimate contact address for the SEC User-Agent and run `npm run refresh:sec` externally. It resolves tickers to CIKs, downloads company facts and submissions, selects annual duration facts with reporting currency, deduplicates by fiscal end, and stages the supporting filing and data. It intentionally requests roughly once per second and fails closed when access or schema changes.
+Set repository variable `ENABLE_SEC_REFRESH=true` and repository Actions secret `SEC_CONTACT_EMAIL` (valid contact email for the SEC User-Agent). Then:
 
-`npm run refresh:awards` stages recent USAspending API search candidates. Recipient text is not verified parent-company identity: a reviewer must check legal entity, award ID, agency, modifications, value basis/obligation, source and reporting delay. Never sum award-level totals across repeated updates; distinguish federal obligations and ceiling/base/options. These source jobs are provided but live external requests could not be exercised in the restricted development environment. Do not mistake staged records for published data.
+- `Update SEC filing metadata` (daily or manual): reads SEC issuer mapping and recent submissions, validates CIK/accession/document/form, retains prior entries on individual failures, tests, and commits **only** metadata. It preserves manually reviewed quarterly metrics. If most issuers fail, it stops, rather than overwrite the last good snapshot.
+- `Stage public data updates`: creates SEC annual revenue candidates, 13F XML candidate holdings and USAspending award candidates as review artifacts. 13F parser aggregates identical CUSIP/class cash-equity rows, excludes options/principal amounts, flags amendments and links raw filings. No unsupervised financial or social assertions are published.
+- Review and merge researched values into the catalog, manager table or contract table. The initial snapshot does not guarantee current or exhaustive filing coverage; SEC archives are always available.
+- GitHub schedule/SEC external access has not been validated in the development sandbox. Verify successful action logs and a new Cloudflare deployment after enabling. If app-based deploy triggers don't fire from bot commits, use a scoped Cloudflare deploy hook or owner-authorized direct deploy workflow.
 
-A GitHub Actions schedule is provided for an ordinary GitHub repo; enable Actions after migrating there and set repository variable SEC_CONTACT_EMAIL. Standard runners in public repos are generally free; private repos have allowances. The hourly/daily pipeline can later be incrementally refined. The staged artifacts are reviewed before editing `data/catalog.mjs` and redeploying. Commercial releases and segment/backlog metrics are editorial review tasks. No scheduled pipeline is currently running in the ChatGPT Sites deployment.
+## Data rights and user privacy
 
-## Launch growth sequence
+The public site does not collect emails or store watchlists server-side. The optional Apps Script digest uses the visitor's own account, explicit destination and chosen tickers, first-run baseline and daily quota check. A public subscription/login service would require separate consent, unsubscribe and delivery infrastructure. Personal spreadsheets can consume public data exports with native formulas; GOOGLEFINANCE historical data is not accessible via Apps Script or Sheets API and is not a public data-redistribution feed.
 
-1. Public domain + Search Console/Bing verification. Submit sitemap only once public; no paid SEO tools.
-2. Validate company profiles with Search Console impressions, long-tail queries and commercial keywords. Expand into missing-data-demand gaps, not duplicate thin pages.
-3. Add 3–5 primary-source company profiles weekly; select 2–3 commercial events and one research story from each review cycle.
-4. Repurpose each into Short/Reel, visual source card, and a useful original industry dataset. Link only where community rules permit; disclose affiliation.
-5. Track search clicks, returning visitors, comparison/CSV usage, watchlist usage once consented analytics are connected. Launch no paid analytics or user tracking initially.
-6. At scale use a normalized SQL schema: issuer(CIK, ticker history), filing(accession), fact(period, currency, tag, value, accession), event(id, verb, amount, basis, source, date), entity_alias(recipient ID, reviewed corporate parent), relation(type, source, dated), editorial_revision. Keep annual facts, quarterly data and actual orders separate.
+Free-tier Alpha Vantage, Twelve Data, Finnhub and Massive are evaluation/personal options, not assumed commercial display licenses. Use licensed widget embeds or obtain explicit commercial rights before publishing raw prices. X API is metered; Reddit commercial API use needs compliance with applicable terms. Social links are hand-curated opinions and are not facts.
 
-## References
-- SEC EDGAR APIs: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
-- SEC fair access: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
-- USAspending API: https://api.usaspending.gov/docs/endpoints
-- Cloudflare Pages pricing: https://developers.cloudflare.com/pages/functions/pricing/
-- GitHub Actions billing: https://docs.github.com/en/actions/concepts/billing-and-usage
-- Google Search spam/deceptive scaled content: https://developers.google.com/search/docs/essentials/spam-policies
+Data sources: [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [13F](https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets), [USAspending](https://api.usaspending.gov/), [ClinicalTrials.gov](https://clinicaltrials.gov/data-api/api), [openFDA](https://open.fda.gov/apis/drug/drugsfda/). Biotech-specific study and FDA ingestion are next planned sources, not currently automated. All figures are historical and independently sourced, not investment guidance.
+
+## Product growth
+
+Start with public domain, Search Console/Bing and technical validation; publish evergreen company pages only when useful. Add original company profiles, transparent contract details, 13F quarter updates, biotech trial timelines and original visual ecosystem maps. Repurpose high-quality sourced notes for Instagram/YouTube. Track search clicks and repeat usage. Build an opt-in newsletter once there is organic demand.

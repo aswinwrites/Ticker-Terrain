@@ -1,0 +1,35 @@
+name: Update SEC filing metadata
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 12 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: sec-metadata-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: vars.ENABLE_SEC_REFRESH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run refresh:filings
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+      - run: npm run build && npm test
+      - name: Commit changed filing metadata only
+        run: |
+          git config user.name "ticker-terrain-data[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/filings.json
+          if git diff --cached --quiet; then
+            echo 'No metadata changes'
+          else
+            git commit -m "Refresh verified SEC filing metadata"
+            git push origin main
+          fi
