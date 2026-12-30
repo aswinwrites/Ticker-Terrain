@@ -437,5 +437,306 @@
     "license": "Editorial identification per LogoAPI terms; trademark rights retained",
     "kind": "Company website favicon",
     "sha256": "e6a15e210bf9ad931ae1bad22f1fd4c3107576675c6347ada3897fd35bac2304"
+  },
+  "ABBV": {
+    "file": "abbv.svg",
+    "source": "https://logoapi.sh/icon/ticker/ABBV.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "82f916f9cdf3dbf44fd68e6db18338fc543e8b51beae42068a61551a882543a1"
+  },
+  "ABNB": {
+    "file": "abnb.svg",
+    "source": "https://logoapi.sh/icon/ticker/ABNB.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "3ef00b39716e8a992661739a0064d9aaec77532324ef22459af235b1922baccd"
+  },
+  "ABT": {
+    "file": "abt.svg",
+    "source": "https://logoapi.sh/icon/ticker/ABT.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "2d0b3cb35697b8443d06eb069c6b9645672113987b2db83602960ab06e9d01c4"
+  },
+  "ACN": {
+    "file": "acn.svg",
+    "source": "https://logoapi.sh/icon/ticker/ACN.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "1365659fd7cd2b9d0865f675842cf2e47457fad9f7f57b770f4d4c548b2b139f"
+  },
+  "ADBE": {
+    "file": "adbe.svg",
+    "source": "https://logoapi.sh/icon/ticker/ADBE.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "917025994c04f017974be476996ce4a057401094fa938d0a5dcbb82bd921b6fa"
+  },
+  "ADI": {
+    "file": "adi.svg",
+    "source": "https://logoapi.sh/icon/ticker/ADI.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "04291a7133331b1704690d325004ee59d11b9ad04c6473bf37fb1335059667a3"
+  },
+  "ADP": {
+    "file": "adp.svg",
+    "source": "https://logoapi.sh/icon/ticker/ADP.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "551cc4b30f08e610fb028cb5fa6e0d3352454cfbeb0685cc7bcb1ef61ec957e8"
+  },
+  "ALGN": {
+    "file": "algn.svg",
+    "source": "https://logoapi.sh/icon/ticker/ALGN.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "ff156d1d9a632653d99b1e59f1f5bc7eec03fa5fc0774570d582ca4d3d79cb40"
+  },
+  "AMCR": {
+    "file": "amcr.svg",
+    "source": "https://logoapi.sh/icon/ticker/AMCR.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "dcdea8c2e8958223fc7309c57f33b41bfee452e046eb7c77e4002f201185c285"
+  },
+  "AZO": {
+    "file": "azo.svg",
+    "source": "https://logoapi.sh/icon/ticker/AZO.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "facf91f72862e79f35641f6e8dcf1eefd7af03964ff88e2308236fa497394d76"
+  },
+  "BAC": {
+    "file": "bac.svg",
+    "source": "https://logoapi.sh/icon/ticker/BAC.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "8df90c1eca57e081cf7252b6becec17b391966f3aeab0ff08e0f0209014a3ef9"
+  },
+  "BKNG": {
+    "file": "bkng.svg",
+    "source": "https://logoapi.sh/icon/ticker/BKNG.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "704c5a26c6e22d6d278db91e853198bdc34db9adda536f084cf4338e80feb91a"
+  },
+  "CMI": {
+    "file": "cmi.svg",
+    "source": "https://logoapi.sh/icon/ticker/CMI.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "251cfb7ea6298073456a6da8a79c341ce7a1caacd32912a75cf727d8c088e1f7"
+  },
+  "COIN": {
+    "file": "coin.svg",
+    "source": "https://logoapi.sh/icon/ticker/COIN.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "de0a5d9bd667085d5c8b7c3e570112967ef7acf1f85b2a7de7af8170ae20e6c7"
+  },
+  "COO": {
+    "file": "coo.svg",
+    "source": "https://logoapi.sh/icon/ticker/COO.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "4253d09d5e246da7620c314dadd18ac09e13095514e55a6a668c9c73e8475cea"
+  },
+  "COR": {
+    "file": "cor.svg",
+    "source": "https://logoapi.sh/icon/ticker/COR.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "7e180dcd3e269a96224ff968712e03127980607c1d9dfe4a93c6edfcd05e95d3"
+  },
+  "CPT": {
+    "file": "cpt.svg",
+    "source": "https://logoapi.sh/icon/ticker/CPT.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "74dceae6489a23ceb1280bf5e0f61f33b8082245575a893bf8252d5edba98156"
+  },
+  "CRM": {
+    "file": "crm.svg",
+    "source": "https://logoapi.sh/icon/ticker/CRM.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "fcc925118725eea97f7df75ae080956253c3c092f459f70ee7d354e1437d72cd"
+  },
+  "CSCO": {
+    "file": "csco.svg",
+    "source": "https://logoapi.sh/icon/ticker/CSCO.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "5f456ff879106b0d15ed195a589a4ea24d9c01af41d1148d0c3b14c56c69c424"
+  },
+  "CTAS": {
+    "file": "ctas.svg",
+    "source": "https://logoapi.sh/icon/ticker/CTAS.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "8bb9ee2a929d00138ccf6dac9995c967203119eab38f0e9e3d1bd317787ef713"
+  },
+  "CVX": {
+    "file": "cvx.svg",
+    "source": "https://logoapi.sh/icon/ticker/CVX.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "a9ad8b8a6bcf0a82e90fa5cb269331b7b124601ef4afb09ed8d729defde5539a"
+  },
+  "DASH": {
+    "file": "dash.svg",
+    "source": "https://logoapi.sh/icon/ticker/DASH.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "6c13a3921f56ac2c37e6524aa5de0e1bc12d5ff97acbcb17cefd40dcded79c37"
+  },
+  "DDOG": {
+    "file": "ddog.png",
+    "source": "https://logoapi.sh/icon/ticker/DDOG.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "f853f8dbb5396da9caf29cbdc505a3e4006178721ae099c529f8a60b443de0da"
+  },
+  "EMR": {
+    "file": "emr.svg",
+    "source": "https://logoapi.sh/icon/ticker/EMR.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "5dcab340efd2ec8e8c149f8bb6da29c24185d0d87e13125bf22cacd6df61c4e9"
+  },
+  "EQT": {
+    "file": "eqt.svg",
+    "source": "https://logoapi.sh/icon/ticker/EQT.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "fb6fe0894c98583c9081749640e272d193a9146da82b52917fdd2df961c91ff0"
+  },
+  "FFIV": {
+    "file": "ffiv.svg",
+    "source": "https://logoapi.sh/icon/ticker/FFIV.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "a14d011bef7855ae2f8cb98488c63cbabcdc7644cdc10f34dcf111dcc61beab9"
+  },
+  "FOX": {
+    "file": "fox.svg",
+    "source": "https://logoapi.sh/icon/ticker/FOX.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "3ccae36c5ff2a524faedcfc2babbb96c1a1975d5f112b1224e1d2031013518f7"
+  },
+  "FSLR": {
+    "file": "fslr.png",
+    "source": "https://logoapi.sh/icon/ticker/FSLR.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "5eb5c6215ef9fa07e28723805e945e3afd60f8524f5e2dc02107a9ffdf5b6778"
+  },
+  "GE": {
+    "file": "ge.svg",
+    "source": "https://logoapi.sh/icon/ticker/GE.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "c88c97beaf2efcb03827fedbb720f220ebbbd569f9c51af93ce9df16613ba2a1"
+  },
+  "GM": {
+    "file": "gm.svg",
+    "source": "https://logoapi.sh/icon/ticker/GM.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "3f2515754a63c322e79f1e60595c07c4e5b146b0b5c1e38996fe69a7d5f3535e"
+  },
+  "GOOG": {
+    "file": "goog.svg",
+    "source": "https://logoapi.sh/icon/ticker/GOOG.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "26f1a82aec620648f340842fab0a521e07f0144ce9abbf97af1559cc480c3631"
+  },
+  "GS": {
+    "file": "gs.svg",
+    "source": "https://logoapi.sh/icon/ticker/GS.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "142239caeec6a17c49c7906785e5c229e8a0d4fd254338c03a6dfbd4771389c1"
+  },
+  "HD": {
+    "file": "hd.svg",
+    "source": "https://logoapi.sh/icon/ticker/HD.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "3a0a904954f575b897090dcc16994aa46d4d6e9fc836cbe4f3187001a25f0baf"
+  },
+  "HON": {
+    "file": "hon.svg",
+    "source": "https://logoapi.sh/icon/ticker/HON.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "3f1279b135ab7fadf6daf93ea9e482ce2a4bb66dd97dd7b0a4a4a37cfeb125eb"
+  },
+  "HOOD": {
+    "file": "hood.png",
+    "source": "https://logoapi.sh/icon/ticker/HOOD.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "1445f6f967d8b758c4aa9927465dcad2861c94cc7db01d0691cd801e5ce8b444"
+  },
+  "INTU": {
+    "file": "intu.svg",
+    "source": "https://logoapi.sh/icon/ticker/INTU.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "eb37da03b7a638556d598296ee496e50db2b607cfd5ed3e014889c515d628311"
+  },
+  "JCI": {
+    "file": "jci.svg",
+    "source": "https://logoapi.sh/icon/ticker/JCI.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "2d0b134253a213776e0f532416488b071a461318e2843908c6d9ee61079792f1"
+  },
+  "KMI": {
+    "file": "kmi.svg",
+    "source": "https://logoapi.sh/icon/ticker/KMI.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "9f2608877eb5191fc40fd6b0649660d3b247b31d2c89e3d24522e1a341e1cbfe"
+  },
+  "LIN": {
+    "file": "lin.svg",
+    "source": "https://logoapi.sh/icon/ticker/LIN.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "cbe92a4f52d947ce227ebe704eb07b009dec14b5227a9a544251d3e7513bc9dd"
+  },
+  "LUV": {
+    "file": "luv.svg",
+    "source": "https://logoapi.sh/icon/ticker/LUV.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "4d9091207bb74ecc84b63aeb031a94894d8f79a25327e4bfe911b344443c2b16"
+  },
+  "MCD": {
+    "file": "mcd.svg",
+    "source": "https://logoapi.sh/icon/ticker/MCD.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "81dbbeb72ae46f17433154e51480260ae180f7f0649a22aae7e22befc174a076"
+  },
+  "MMM": {
+    "file": "mmm.svg",
+    "source": "https://logoapi.sh/icon/ticker/MMM.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "946bb1873965a99700642d7ef21482d34bf9c06d2251416a1f7f24fdc577db8f"
+  },
+  "MRK": {
+    "file": "mrk.svg",
+    "source": "https://logoapi.sh/icon/ticker/MRK.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "6b970dfa9c636c0f85db8869eae4e01594a7efdfe18d2bfd469c1565276f106c"
   }
 }
