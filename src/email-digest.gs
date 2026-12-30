@@ -1,6 +1,6 @@
-// Personal Ticker Terrain digest (Google Apps Script).
+// Personal TickerBets digest (Google Apps Script).
 // Edit RECIPIENT and TICKERS, then run installDailyDigest once.
-// First run establishes a baseline: no email. No data is sent to Ticker Terrain.
+// First run establishes a baseline: no email. No data is sent to TickerBets.
 const ORIGIN = 'https://REPLACE-WITH-YOUR-PRODUCTION-URL';
 const RECIPIENT = ''; // your own verified email address
 const TICKERS = ['NVDA','RKLB']; // edit to your watchlist
@@ -36,7 +36,7 @@ function dailyDigest() {
     const fresh=rows.filter(x=>!seen.has(x.id));
     if(previous&&fresh.length) {
       if(MailApp.getRemainingDailyQuota()<1) throw new Error('Email quota unavailable');
-      MailApp.sendEmail(RECIPIENT,'Ticker Terrain — '+fresh.length+' new selected disclosures',fresh.map(e=>e.date+' · '+e.kind+'\n'+e.title+'\n'+e.url).join('\n\n')+'\n\nThis is a personal digest of curated public data, not trade alerts. Disable using stopDailyDigest.');
+      MailApp.sendEmail(RECIPIENT,'TickerBets — '+fresh.length+' new selected disclosures',fresh.map(e=>e.date+' · '+e.kind+'\n'+e.title+'\n'+e.url).join('\n\n')+'\n\nThis is a personal digest of curated public data, not trade alerts. Disable using stopDailyDigest.');
     }
     rows.forEach(x=>seen.add(x.id));
     props.setProperty(STATE_KEY,JSON.stringify([...seen].slice(-200).map(x=>String(x).slice(0,180))));

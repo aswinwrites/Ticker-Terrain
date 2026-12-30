@@ -22,7 +22,7 @@ for(const m of managers){assert(m.table.startsWith('https://www.sec.gov/Archives
 for(const d of discussions){assert(tickers.has(d.ticker));assert(d.url.startsWith('https://'));assert(d.check&&d.take)}
 
 async function walk(dir){let files=[];for(const name of await readdir(dir)){const p=join(dir,name);if((await stat(p)).isDirectory())files.push(...await walk(p));else if(p.endsWith('.html'))files.push(p)}return files}
-const expectedOrigin=(process.env.SITE_ORIGIN||'https://ticker-terrain.aswinsampathkumar.workers.dev').replace(/\/$/,'');
+const expectedOrigin=(process.env.SITE_ORIGIN||'https://tickerbets.fyi').replace(/\/$/,'');
 const branch=process.env.WORKERS_CI_BRANCH||process.env.CF_PAGES_BRANCH;
 const preview=(process.env.WORKERS_CI==='1'||process.env.CF_PAGES==='1')&&!!branch&&branch!=='main';
 const files=await walk('dist');let linkCount=0;
@@ -37,7 +37,9 @@ const robots=await readFile('dist/robots.txt','utf8');
 assert(preview?robots.includes('Disallow: /\n'):robots.includes('Sitemap: '+expectedOrigin+'/sitemap.xml'));
 assert((await readFile('dist/datasets/email-digest.gs','utf8')).includes(expectedOrigin));
 const home=await readFile('dist/index.html','utf8');
-for(const t of themes){const expected=new Set(t.layers.flatMap(l=>l.slice(1)));const actual=[...home.matchAll(/<tr class="company-row"[^>]*data-themes="([^"]*)"[^>]*data-ticker="([^"]*)"/g)].filter(m=>m[1].split(' ').includes(t.id)).map(m=>m[2]);assert.deepEqual(new Set(actual),expected,'Theme filter must match ecosystem '+t.id)}
+const directory=await readFile('dist/stocks/index.html','utf8');
+assert(home.includes('data-search-entry="home"')&&!home.includes('home-company-table'));
+for(const t of themes){const expected=new Set(t.layers.flatMap(l=>l.slice(1)));const actual=[...directory.matchAll(/<tr class="company-row"[^>]*data-themes="([^"]*)"[^>]*data-ticker="([^"]*)"/g)].filter(m=>m[1].split(' ').includes(t.id)).map(m=>m[2]);assert.deepEqual(new Set(actual),expected,'Theme filter must match ecosystem '+t.id)}
 console.log('Passed data integrity, SEC selection fixtures, and '+linkCount+' internal link checks across '+files.length+' HTML files.');
 const logoManifest=JSON.parse(await readFile('data/logos.json','utf8'));
 assert(Object.keys(logoManifest).length>=19);
@@ -93,3 +95,26 @@ const {mergePrices}=await import('./refresh-prices.mjs');
 const updated=mergePrices({rows:{}},{asOf:'2026-12-29',source:'Licensed fixture',prices:[{ticker:'NVDA',date:'2026-12-29',currency:'USD',close:100}]},new Set(['NVDA']),'2026-12-30');
 assert.equal(updated.rows.NVDA.close,100);
 assert.throws(()=>mergePrices({rows:{}},{asOf:'2026-12-29',source:'Fixture',prices:[{ticker:'NVDA',date:'2026-12-29',currency:'USD',close:-1}]},new Set(['NVDA']),'2026-12-30'));
+
+// SEO invariants across generated routes, not just homepage.
+const titles=new Set(),descriptions=new Set(),canonicalPages=new Set();
+for(const path of files){
+ const html=await readFile(path,'utf8');
+ const canonical=html.match(/<link rel="canonical" href="([^"]+)">/g);
+ const url=expectedOrigin+'/'+path.replace(/^dist\//,'').replace(/index\.html$/,'');
+ assert.deepEqual(canonical,['<link rel="canonical" href="'+url+'">'],path+' canonical');
+ const t=html.match(/<title>(.*?)<\/title>/)?.[1],d=html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+ assert(t&&t.includes('TickerBets')&&!titles.has(t),path+' duplicate/missing title: '+t);titles.add(t);
+ assert(d&&!descriptions.has(d),path+' duplicate/missing description');descriptions.add(d);
+ assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path+' H1 count');
+ assert(!/Ticker Terrain/.test(html),path+' stale brand');
+ assert(html.includes('og:site_name" content="TickerBets"')&&html.includes('og:url" content="'+url+'"'),path+' OG metadata');
+ for(const img of html.matchAll(/<img[^>]*>/g)){assert(/\balt="[^"]*"/.test(img[0]),path+' missing alt');assert(/\bwidth="[0-9]+"/.test(img[0])&&/\bheight="[0-9]+"/.test(img[0]),path+' missing image dimensions')}
+ const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ assert(html.includes('og:image" content="'+expectedOrigin+'/assets/social-card.png'));
+ assert(schema.some(x=>x['@type']==='WebSite'&&x.name==='TickerBets'&&x.url===expectedOrigin+'/'));
+ if(!path.endsWith('404.html')&&!path.includes('/watchlist/'))canonicalPages.add(url);
+}
+assert.deepEqual(new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1])),canonicalPages);
+assert(!robots.includes('Disallow: /watchlist/'));assert((await readFile('dist/watchlist/index.html','utf8')).includes('noindex,follow'));
+console.log('SEO invariants passed: '+canonicalPages.size+' canonical sitemap URLs, unique titles/descriptions, image attributes and JSON-LD.');

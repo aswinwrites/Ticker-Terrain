@@ -3,10 +3,41 @@ const catalog=JSON.parse(document.getElementById('catalog-data')?.textContent||'
 const money=(v,c='USD')=>v==null?'—':(c==='EUR'?'€':c==='USD'?'$':c+' ')+(v>=1000?(v/1000).toLocaleString('en-US',{maximumFractionDigits:2})+'B':v.toLocaleString('en-US',{maximumFractionDigits:1})+'M');
 const watchKey='ticker-terrain-watchlist-v1';
 let saved=[]; try{saved=JSON.parse(localStorage.getItem(watchKey)||'[]'); if(!Array.isArray(saved)) saved=[];}catch{}
-function setWatch(t){saved=saved.includes(t)?saved.filter(x=>x!==t):[...saved,t];try{localStorage.setItem(watchKey,JSON.stringify(saved))}catch{} updateWatch();}
-function updateWatch(){ $$('[data-watch]').forEach(b=>{const on=saved.includes(b.dataset.watch);b.textContent=b.hasAttribute('data-watch-icon')?(on?'★':'☆'):(on?'✓ Saved':'+ Watchlist'); if(b.hasAttribute('data-watch-icon'))b.setAttribute('aria-label',(on?'Remove ':'Add ')+b.dataset.watch+(on?' from':' to')+' watchlist');b.classList.toggle('saved',on);b.setAttribute('aria-pressed',on)});$$('[data-watch-count]').forEach(e=>e.textContent=saved.length); const w=$('#watch-body');if(w){w.querySelectorAll('[data-ticker]').forEach(e=>e.classList.toggle('hidden',!saved.includes(e.dataset.ticker)));$('#watch-empty')?.classList.toggle('hidden',saved.length>0)}}
+function setWatch(t){const wasSaved=saved.includes(t);saved=wasSaved?saved.filter(x=>x!==t):[...saved,t];try{localStorage.setItem(watchKey,JSON.stringify(saved))}catch{} updateWatch();trackResearch(wasSaved?'watchlist_remove':'watchlist_add',{ticker:t});}
+function updateWatch(){ $$('[data-watch]').forEach(b=>{const on=saved.includes(b.dataset.watch);b.textContent=b.hasAttribute('data-watch-icon')?(on?'★':'☆'):(on?'✓ Saved':'+ Save to watchlist'); if(b.hasAttribute('data-watch-icon'))b.setAttribute('aria-label',(on?'Remove ':'Add ')+b.dataset.watch+(on?' from':' to')+' watchlist');b.classList.toggle('saved',on);b.setAttribute('aria-pressed',on)});$$('[data-watch-count]').forEach(e=>e.textContent=saved.length); const w=$('#watch-body');if(w){w.querySelectorAll('[data-ticker]').forEach(e=>e.classList.toggle('hidden',!saved.includes(e.dataset.ticker)));$('#watch-empty')?.classList.toggle('hidden',saved.length>0)}}
 $$('[data-watch]').forEach(b=>b.addEventListener('click',()=>setWatch(b.dataset.watch)));updateWatch();
-$$('[data-global-search]').forEach(el=>{const box=el.closest('.searchbox'),results=$('.searchresults',box);function search(){const q=el.value.trim().toLowerCase();results.replaceChildren();if(!q){results.classList.remove('open');return} const rows=catalog.filter(c=>[c.ticker,c.name,c.role,c.tag].join(' ').toLowerCase().includes(q)).slice(0,8);for(const c of rows){let a=document.createElement('a');a.href='/stocks/'+c.ticker.toLowerCase()+'/';let b=document.createElement('strong');b.textContent=c.ticker+' · '+c.name;let s=document.createElement('span');s.textContent=c.role;a.append(b,s);results.append(a)}if(!rows.length){let s=document.createElement('span');s.style.display='block';s.style.padding='14px';s.textContent='No matching company in the current catalog.';results.append(s)}results.classList.add('open')}el.addEventListener('input',search);el.addEventListener('focus',search);el.addEventListener('keydown',e=>{if(e.key==='Escape')results.classList.remove('open');if(e.key==='Enter'){let a=$('a',results);if(a)location.href=a.href}});document.addEventListener('click',e=>{if(!box.contains(e.target))results.classList.remove('open')})});
+// Track only opted-in research actions; never send raw search text.
+function trackResearch(event,params={}){
+ try{if(localStorage.getItem('ticker-terrain-analytics-consent-v1')==='accepted'&&Array.isArray(window.dataLayer))window.dataLayer.push({event,...params})}catch{}
+}
+let universePromise;
+function getUniverse(){return universePromise||=(fetch('/datasets/universe.json').then(r=>{if(!r.ok)throw Error('Directory unavailable');return r.json()}).then(data=>data.rows).catch(e=>{universePromise=null;throw e}))}
+const rank=(c,q)=>c.ticker.toLowerCase()===q?0:c.ticker.toLowerCase().startsWith(q)?1:c.name.toLowerCase().startsWith(q)?2:3;
+$$('[data-global-search]').forEach(el=>{
+ const box=el.closest('.searchbox'),results=$('.searchresults',box);let generation=0,timer;
+ function close(){generation++;clearTimeout(timer);results.classList.remove('open')}
+ function render(rows,q){
+  results.replaceChildren();for(const c of rows){const a=document.createElement('a'),research=c.research!==false;
+   a.href=research?'/stocks/'+c.ticker.toLowerCase()+'/':'/markets/?ticker='+encodeURIComponent(c.ticker)+'#market-quote';
+   a.dataset.researchEntry=box.dataset.searchEntry||'header';a.dataset.resultTicker=c.ticker;
+   const b=document.createElement('strong');b.textContent=c.ticker+' · '+c.name;
+   const span=document.createElement('span');span.textContent=research?'Company research · '+(c.role||'Business profile'):'Listed security · '+c.exchange+' · Quote & history';a.append(b,span);results.append(a)}
+  const all=document.createElement('a');all.href='/markets/?q='+encodeURIComponent(q)+'#ticker-directory';all.textContent='Search the full listing directory →';results.append(all);results.classList.add('open')
+ }
+ function search(){const q=el.value.trim().toLowerCase();const id=++generation;clearTimeout(timer);if(!q){close();return}
+  const top=catalog.filter(c=>[c.ticker,c.name,c.role,c.tag].join(' ').toLowerCase().includes(q)).sort((a,b)=>rank(a,q)-rank(b,q)).slice(0,6).map(c=>({...c,research:true}));
+  render(top,q);if(q.length<2||top.length>=6)return;
+  timer=setTimeout(async()=>{try{const rows=await getUniverse();if(id!==generation||!box.contains(document.activeElement))return;const matches=rows.filter(c=>!c.research&&[c.ticker,c.name].join(' ').toLowerCase().includes(q)).sort((a,b)=>rank(a,q)-rank(b,q));render([...top,...matches].sort((a,b)=>rank(a,q)-rank(b,q)).slice(0,6),q)}catch{}},150)
+ }
+ el.addEventListener('input',search);el.addEventListener('focus',search);
+ box.addEventListener('submit',e=>{const q=el.value.trim();if(!q){e.preventDefault();el.focus();return}trackResearch('research_search_submit',{entry_point:box.dataset.searchEntry||'header'});const best=$('a[data-result-ticker]',results);if(best&&best.dataset.resultTicker.toLowerCase()===q.toLowerCase()){e.preventDefault();location.href=best.href}});
+ box.addEventListener('keydown',e=>{const links=$$('a',results);if(e.key==='Escape'){close();el.focus()}if(!links.length||!results.classList.contains('open'))return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const i=links.indexOf(document.activeElement);links[(i+(e.key==='ArrowDown'?1:-1)+links.length)%links.length].focus()}});
+ document.addEventListener('click',e=>{if(!box.contains(e.target))close()});
+ box.addEventListener('focusout',()=>setTimeout(()=>{if(!box.contains(document.activeElement))close()},0));
+});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-research-entry]');if(a)trackResearch('research_result_open',{entry_point:a.dataset.researchEntry,ticker:a.dataset.resultTicker||a.href.match(/\/stocks\/([^/]+)\//)?.[1]?.toUpperCase()||undefined});const more=$('.nav-more');if(more?.open&&!more.contains(e.target))more.open=false});
+document.addEventListener('keydown',e=>{const more=$('.nav-more');if(e.key==='Escape'&&more?.open){more.open=false;$('summary',more).focus()}});
+if(location.pathname.match(/^\/stocks\/[^/]+\/$/))trackResearch('research_profile_view',{ticker:location.pathname.split('/')[2].toUpperCase()});
 const grid=$('#company-grid'), dirTable=$('#company-table'), f=$('#company-filter'), query=$('#company-query'),sort=$('#company-sort');if(grid&&dirTable){let view='table';const rows=$$('.company-row',dirTable),cards=$$('.companycard',grid);const update=()=>{let q=(query?.value||'').trim().toLowerCase(),filter=f?.value||'all';let n=0;for(const el of rows){let ok=(filter==='all'||el.dataset.themes.split(' ').includes(filter))&&el.dataset.search.toLowerCase().includes(q);el.classList.toggle('hidden',!ok);if(ok)n++}for(const el of cards){let ok=(filter==='all'||el.dataset.themes.split(' ').includes(filter))&&el.dataset.search.toLowerCase().includes(q);el.classList.toggle('hidden',!ok)}let mode=sort?.value||'default';const sorter=(a,b)=>mode==='name'?a.dataset.ticker.localeCompare(b.dataset.ticker):mode==='default'?Number(a.dataset.order)-Number(b.dataset.order):Number(b.dataset[mode])-Number(a.dataset[mode]);rows.sort(sorter).forEach(r=>dirTable.tBodies[0].appendChild(r));cards.sort(sorter).forEach(c=>grid.appendChild(c));$('#company-count').textContent=n+' companies';$('#company-empty').classList.toggle('hidden',n>0);$('#company-table-view').classList.toggle('hidden',view!=='table'||!n);grid.classList.toggle('hidden',view!=='cards'||!n)};[f,query,sort].forEach(x=>x?.addEventListener('input',update));$$('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;$$('[data-view]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});update()}));update()}
 const homeTable=$('#home-company-table');if(homeTable){const buttons=$$('[data-home-theme]');buttons.forEach(btn=>btn.addEventListener('click',()=>{let n=0;buttons.forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',b===btn)});$$('.company-row',homeTable).forEach(r=>{const ok=btn.dataset.homeTheme==='all'||r.dataset.themes.split(' ').includes(btn.dataset.homeTheme);r.classList.toggle('hidden',!ok);if(ok)n++});$('#home-empty').classList.toggle('hidden',n!==0)}))}
 const dg=$('#deal-grid');if(dg){const update=()=>{let q=($('#deal-query').value||'').toLowerCase(),filter=$('#deal-filter').value;let n=0;$$('[data-deal]',dg).forEach(el=>{let ok=el.dataset.deal.toLowerCase().includes(q)&&(filter==='all'||el.dataset.type===filter);el.classList.toggle('hidden',!ok);if(ok)n++});$('#deal-count').textContent=n+' selected disclosures';$('#deal-empty').classList.toggle('hidden',n>0)};['#deal-query','#deal-filter'].forEach(x=>$(x).addEventListener('input',update));update()}
@@ -40,7 +71,7 @@ function loadQuote(box){
  script.addEventListener('error',()=>{if(!container.isConnected)return;host.textContent='Quote provider unavailable in this browser. Open TradingView directly.'});
  container.append(widget,script);host.append(container);
 }
-$$('[data-quote-symbol]').forEach(box=>{loadQuote(box);$('[data-quote-refresh]',box).addEventListener('click',()=>loadQuote(box))});
+$$('[data-quote-symbol]').forEach(box=>{if(!box.hasAttribute('data-quote-lazy'))loadQuote(box);$('[data-quote-refresh]',box).addEventListener('click',e=>{loadQuote(box);e.currentTarget.textContent='Refresh quote'})});
 const ms=$('#market-symbol');let directoryRows=[];
 function updateLicensedPrice(ticker){
  const host=$('#market-licensed-price');if(!host)return;
@@ -65,7 +96,7 @@ if(universeResults){
   for(const c of found.slice(current*perPage,(current+1)*perPage)){
    const row=node('div','universe-row');row.setAttribute('role','listitem');
    const brand=node('div','universe-brand'), logo=node('span','tickericon');logo.append(node('span','',c.ticker));
-   if(c.logo&&/^\/assets\/logos\/[a-z0-9-]+\.(svg|png)$/.test(c.logo)){const img=node('img','brand-logo');img.alt='';img.loading='lazy';img.decoding='async';img.src=c.logo;img.addEventListener('error',()=>img.classList.add('hidden'));logo.append(img)}
+   if(c.logo&&/^\/assets\/logos\/[a-z0-9-]+\.(svg|png)$/.test(c.logo)){const img=node('img','brand-logo');img.alt='';img.width=48;img.height=48;img.loading='lazy';img.decoding='async';img.src=c.logo;img.addEventListener('error',()=>img.classList.add('hidden'));logo.append(img)}
    const labels=node('div','universe-label');labels.append(node('b','',c.ticker),node('small','',c.name));brand.append(logo,labels);
    const membership=node('div','universe-membership');membership.append(node('small','',c.exchange));if(c.sp500)membership.append(node('span','universe-tag','S&P 500'));if(c.nasdaq)membership.append(node('span','universe-tag','Nasdaq'));if(c.research)membership.append(node('span','universe-tag researched','Research'));
    const actions=node('div','universe-actions');if(c.research){const link=node('a','link','Research');link.href='/stocks/'+c.ticker.toLowerCase()+'/';actions.append(link)}
@@ -74,7 +105,8 @@ if(universeResults){
   }
  }
  previous.addEventListener('click',()=>{current--;render()});next.addEventListener('click',()=>{current++;render()});[query,filter].forEach(el=>el.addEventListener('input',()=>{current=0;render()}));
- fetch('/datasets/universe.json').then(r=>{if(!r.ok)throw Error('Directory unavailable');return r.json()}).then(data=>{directoryRows=data.rows;render()}).catch(()=>{universeResults.textContent='Directory unavailable. Refresh this page to try again.';count.textContent='';previous.disabled=next.disabled=true;});
+ const params=new URLSearchParams(location.search);query.value=params.get('q')||'';
+ getUniverse().then(rows=>{directoryRows=rows;render();const requested=params.get('ticker')?.toUpperCase();const c=rows.find(row=>row.ticker===requested);if(c)selectSecurity(c)}).catch(()=>{universeResults.textContent='Directory unavailable. Refresh this page to try again.';count.textContent='';previous.disabled=next.disabled=true;});
 }
 $$('.brand-logo').forEach(img=>{function fallback(){img.classList.add('hidden')}img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()});
 function filterRows({query,select,sort,rowSelector,filterKey,empty,table}) {
