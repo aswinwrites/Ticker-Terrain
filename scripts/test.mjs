@@ -43,7 +43,7 @@ const logoManifest=JSON.parse(await readFile('data/logos.json','utf8'));
 assert(Object.keys(logoManifest).length>=19);
 for(const [ticker,logo] of Object.entries(logoManifest)){
  assert(tickers.has(ticker));assert(logo.source.startsWith('https://'));
- assert((await readFile('dist/assets/logos/'+logo.file,'utf8')).includes('<svg'));
+ const bytes=await readFile('dist/assets/logos/'+logo.file);assert(logo.file.endsWith('.svg')?bytes.toString().includes('<svg'):bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
  assert((await readFile('dist/stocks/'+ticker.toLowerCase()+'/index.html','utf8')).includes('/assets/logos/'+logo.file));
 }
 const themePage=await readFile('dist/themes/ai-infrastructure/index.html','utf8');
