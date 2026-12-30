@@ -220,5 +220,222 @@
     "source": "https://logoapi.sh/icon/rtx.com.svg?fallback=404",
     "license": "Editorial identification per LogoAPI terms; trademark rights retained",
     "sha256": "d657728458986ac7d3d2896dbfa22546ce2df583cd3f352178fcc6a8b2953532"
+  },
+  "VRT": {
+    "file": "vrt.png",
+    "source": "https://logoapi.sh/icon/vertiv.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "98ea55ac841cadcc39eefadb737405fd42f86c37b75bbb93d040b1ee6576f33e"
+  },
+  "SYM": {
+    "file": "sym.png",
+    "source": "https://logoapi.sh/symbotic.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "251369d32e84bfefe60c1493e8f7e3f7e513ebef6cc354b390b7837df400423a"
+  },
+  "ISRG": {
+    "file": "isrg.png",
+    "source": "https://logoapi.sh/icon/intuitive.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "79b2758cc763694dd9dfef7accd21ff3e574b8d7656b0ec025667a2928b18774"
+  },
+  "GEV": {
+    "file": "gev.png",
+    "source": "https://logoapi.sh/icon/gevernova.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "028fb3c57aadbebb0220784bd80a769cbecffd0ab0783a51821fa783a91f9ebc"
+  },
+  "TER": {
+    "file": "ter.png",
+    "source": "https://logoapi.sh/icon/teradyne.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "91bce20d04e13f1dda446e33c42ffeed059c5407b727ecc15272253e3f6e2b3d"
+  },
+  "CGNX": {
+    "file": "cgnx.png",
+    "source": "https://logoapi.sh/cognex.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "3543537676be9cb9758aea45221ca9b50dcd31c771bda828ac046434a252d0b6"
+  },
+  "AUR": {
+    "file": "aur.png",
+    "source": "https://logoapi.sh/aurora.tech.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "399c5c8abff2d1d72e25466c60ff8ffb9a424f14fe3f143da9b5e3192cfd0692"
+  },
+  "MBLY": {
+    "file": "mbly.png",
+    "source": "https://logoapi.sh/icon/mobileye.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "152ed1b3ba29bd7dcf8a06cc51579415fb360cd2ba446d4c862b9b5d478a27b9"
+  },
+  "OUST": {
+    "file": "oust.svg",
+    "source": "https://logoapi.sh/icon/ouster.com.svg",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "19a38ebb3809d9842a534a421ea2decaff032685cd5197590aebeeefedf4253b"
+  },
+  "UBER": {
+    "file": "uber.png",
+    "source": "https://logoapi.sh/icon/uber.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "334cdd2876e8e599fe0e3495830ec8d6dbe7950288ba124ad531cfa5a15e0592"
+  },
+  "LLY": {
+    "file": "lly.png",
+    "source": "https://logoapi.sh/icon/lilly.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "978b587527555094e88bc778573bbc50b2e240480ec48245384743e75ab0425e"
+  },
+  "NVO": {
+    "file": "nvo.png",
+    "source": "https://logoapi.sh/novonordisk.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "9a1a2f0f028a0f14eff1fe113835d3faf99e997b7f120c47d8d9d13a03666d9b"
+  },
+  "VRTX": {
+    "file": "vrtx.png",
+    "source": "https://logoapi.sh/vrtx.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "ec8253d015cb7666b2a37f56c0bae6e0f60e82811f3c442a3eb7177dad7b5d35"
+  },
+  "REGN": {
+    "file": "regn.png",
+    "source": "https://logoapi.sh/icon/regeneron.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "08aa5ce1a0e1a068c52c40919f89ad8aef4f77d9c3642632034cb8235c471acf"
+  },
+  "AMGN": {
+    "file": "amgn.png",
+    "source": "https://logoapi.sh/icon/amgen.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "fcb2520c6761b1a9beaf965c442dd9ceb20a4b5352115c50ca440544ef621d75"
+  },
+  "MRNA": {
+    "file": "mrna.png",
+    "source": "https://logoapi.sh/modernatx.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "0b30f09a8ba30a83a4c349bcf7a65bcdbb961f29c2c3f666610f491315bbaa87"
+  },
+  "CRSP": {
+    "file": "crsp.png",
+    "source": "https://logoapi.sh/crisprtx.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "fbe9931397028a0d5df723e4f7e037a9e478b7376fa107c15599ff46587d4d09"
+  },
+  "BEAM": {
+    "file": "beam.png",
+    "source": "https://logoapi.sh/beamtx.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "f598fc1c5009596f8b5c1da40d1ebef506a895e80562c1ef9b2664b75b63649e"
+  },
+  "RXRX": {
+    "file": "rxrx.png",
+    "source": "https://logoapi.sh/recursion.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "39cd5e937f2d1ca48bd9488f0a553901b9f5ec0991dc1459f68ca6feca50088f"
+  },
+  "TMO": {
+    "file": "tmo.png",
+    "source": "https://logoapi.sh/thermofisher.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "744b001b4bb9ad66b75f3ab411d2ea0acc93f92f5434a3fe711ebca1d32dd938"
+  },
+  "TXG": {
+    "file": "txg.png",
+    "source": "https://logoapi.sh/10xgenomics.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "72c45d9899d07e39837d8def3a72dbb02b13f76c892eb6594a7b23f6130863c2"
+  },
+  "NRG": {
+    "file": "nrg.png",
+    "source": "https://logoapi.sh/nrg.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "9e96ef8737b713284806bacd801546d8d9297ede98cf5db911596017717aeb43"
+  },
+  "ASTS": {
+    "file": "asts.png",
+    "source": "https://logoapi.sh/ast-science.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "f915d3a3b39ef4bb8e444da51729513c771e26d38faab2f9f1393805dfa4ba24"
+  },
+  "IRDM": {
+    "file": "irdm.png",
+    "source": "https://logoapi.sh/iridium.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "b51a5f3f51023269bd6930c27251949a1e281490081d77ddf6f2483413516593"
+  },
+  "LUNR": {
+    "file": "lunr.png",
+    "source": "https://logoapi.sh/intuitivemachines.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "2494beebc71971b1d31adc67bc1cdcfa51a1dc3f341efb98ef424af99261fb6e"
+  },
+  "CRWD": {
+    "file": "crwd.png",
+    "source": "https://logoapi.sh/icon/crowdstrike.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "edd479357b9bf993d659c8a2fa1a735dfa83a4c5da75f5f1762ac0a7defed0f8"
+  },
+  "IONQ": {
+    "file": "ionq.png",
+    "source": "https://logoapi.sh/ionq.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "7fa99ccd302ad53b48a01ad47ecf32bfcd6deb8f789531d2c522e3e7bce9efa3"
+  },
+  "RGTI": {
+    "file": "rgti.png",
+    "source": "https://logoapi.sh/rigetti.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "9699fc366e8ccf92f1299f020544153c40983747a624b6396ac91c3efb0b6723"
+  },
+  "LMT": {
+    "file": "lmt.png",
+    "source": "https://logoapi.sh/icon/lockheedmartin.com.png?size=128&fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "de73d0bf3a60cb3ec7920e35135c4255b4ac35348fbb517724b831f13fffa757"
+  },
+  "NOC": {
+    "file": "noc.png",
+    "source": "https://logoapi.sh/northropgrumman.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "2851a69a2f86c045ee5dacaea57de9fee69f6796a12a60a0c83dedd7f45af57c"
+  },
+  "AVAV": {
+    "file": "avav.png",
+    "source": "https://logoapi.sh/avinc.com.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "e6a15e210bf9ad931ae1bad22f1fd4c3107576675c6347ada3897fd35bac2304"
   }
 }
