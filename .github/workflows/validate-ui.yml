@@ -8,6 +8,7 @@ on:
       - scripts/build.mjs
       - src/site.js
       - src/site.css
+      - src/product.css
       - .github/workflows/validate-ui.yml
 permissions:
   contents: read

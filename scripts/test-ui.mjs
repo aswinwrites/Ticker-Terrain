@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 await mkdir('ui-test-results',{recursive:true});
 const browser=await chromium.launch({headless:true});
 try{
- for(const [width,height] of [[1440,1000],[390,844]]){
+ for(const [width,height] of [[1440,1000],[768,1024],[390,844]]){
   const page=await browser.newPage({viewport:{width,height}});
   // Test fallback UI, not an external provider's availability.
   await page.route('https://s3.tradingview.com/**',route=>route.abort());
