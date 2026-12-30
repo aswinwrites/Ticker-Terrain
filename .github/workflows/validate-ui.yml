@@ -1,0 +1,37 @@
+name: Browser UX smoke tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/test-ui.mjs
+      - scripts/build.mjs
+      - src/site.js
+      - src/site.css
+      - .github/workflows/validate-ui.yml
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: npm install --no-save --no-package-lock playwright@1.55.0
+      - run: npx playwright install --with-deps chromium
+      - name: Verify desktop and mobile layouts
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist & 
+          trap 'kill $! 2>/dev/null || true' EXIT
+          node scripts/test-ui.mjs
+      - name: Preserve viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-ux-checks
+          path: ui-test-results/
+          retention-days: 7
