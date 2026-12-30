@@ -116,7 +116,51 @@ function filterRows({query,select,sort,rowSelector,filterKey,empty,table}) {
  if(sorting&&table){rows.sort((a,b)=>Number(b.dataset[sorting.value])-Number(a.dataset[sorting.value])).forEach(r=>$(table).append(r));}
  };[input,filter,sorting].forEach(x=>x?.addEventListener('input',update));update();
 }
-filterRows({query:'#investor-query',select:'#investor-filter',sort:'#investor-sort',rowSelector:'[data-investor-row]',filterKey:'manager',empty:'#investor-empty',table:'#holdings-table tbody'});
+// Investor search works on both the overview and each manager profile.
+{
+ const query=$('#investor-query'),manager=$('#investor-filter'),move=$('#investor-movement'),sort=$('#investor-sort'),body=$('#holdings-table tbody');
+ if(query&&body){
+  const rows=$$('[data-investor-row]',body),initial=new URLSearchParams(location.search).get('q');
+  if(initial)query.value=initial.slice(0,100);
+  function update(){
+   const q=query.value.trim().toLowerCase();let count=0;
+   const ordered=[...rows].sort((a,b)=>{
+    const key=sort.value;
+    if(key.startsWith('delta')){
+     const av=a.dataset.delta,bv=b.dataset.delta;
+     if(av===''||bv==='')return av===''?(bv===''?0:1):-1;
+     return key==='delta-asc'?Number(av)-Number(bv):Number(bv)-Number(av);
+    }
+    return Number(b.dataset[key])-Number(a.dataset[key]);
+   });
+   for(const row of ordered){
+    const match=(!q||row.dataset.search.toLowerCase().includes(q))&&(!manager||manager.value==='all'||manager.value===row.dataset.manager)&&(move.value==='all'||move.value===row.dataset.movement);
+    row.classList.toggle('hidden',!match);if(match)count++;body.append(row);
+   }
+   $('#investor-count').textContent=count+' of '+rows.length+' selected positions';
+   $('#investor-empty').classList.toggle('hidden',count!==0);
+  }
+  query.addEventListener('input',update);[manager,move,sort].filter(Boolean).forEach(el=>el.addEventListener('change',update));
+  $$('[data-investor-reset]').forEach(btn=>btn.addEventListener('click',()=>{query.value='';if(manager)manager.value='all';move.value='all';sort.value='value';update();query.focus()}));update();
+ }
+}
+// Native horizontal scrolling preserves swipe, keyboard access and static links.
+for(const carousel of $$('[data-company-carousel]')){
+ const track=$('[data-carousel-track]',carousel),prev=$('[data-carousel-prev]',carousel),next=$('[data-carousel-next]',carousel),status=$('[data-carousel-status]',carousel),cards=[...track.children];
+ function update(){
+  const bounds=track.getBoundingClientRect();
+  const visible=cards.map((c,i)=>({i,r:c.getBoundingClientRect()})).filter(({r})=>r.right>bounds.left+8&&r.left<bounds.right-8);
+  status.textContent=visible.length?(visible[0].i+1)+'–'+(visible.at(-1).i+1)+' of '+cards.length:'';
+  prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+ }
+ function move(dir){
+  const gap=parseFloat(getComputedStyle(track).columnGap)||0,step=cards[0].getBoundingClientRect().width+gap;
+  const page=Math.max(1,Math.floor((track.clientWidth+gap+1)/step));
+  track.scrollBy({left:dir*step*page,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+ track.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(track);update();
+}
 filterRows({query:'#filing-query',select:'#filing-form',rowSelector:'[data-filing-row]',filterKey:'form',empty:'#filing-empty'});
 filterRows({query:'#community-query',select:'#community-platform',rowSelector:'[data-discussion]',filterKey:'platform',empty:'#community-empty'});
 const platform=$('#community-platform');if(platform){const buttons=$$('[data-platform-filter]'),updateCount=()=>{$('#community-count').textContent=$$('[data-discussion]:not(.hidden)').length+' research notes'};buttons.forEach(b=>b.addEventListener('click',()=>{platform.value=b.dataset.platformFilter;buttons.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});platform.dispatchEvent(new Event('input'));updateCount()}));$('#community-query').addEventListener('input',updateCount);updateCount();}

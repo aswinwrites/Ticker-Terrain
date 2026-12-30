@@ -1,3 +1,4 @@
+import {addedManagers} from './13f-expansion.mjs';
 // Selected public Form 13F line items. Not full portfolios or current holdings.
 // The dated primary information tables are the authority. Values are USD (nearest dollar).
 const base='https://www.sec.gov/Archives/edgar/data/';
@@ -59,7 +60,8 @@ export const managers=[
  position('AMD','Advanced Micro Devices','007903107',491337,300580323),
  position('TXG','10x Genomics Class A','88025U109',116482,10525314,13375),
  position('MOD','Modine Manufacturing','607828100',null,null)
- ].filter(x=>x.shares!==null)}
+ ].filter(x=>x.shares!==null)},
+ ...addedManagers
 ];
 export const discussions=[
  {id:'nvda-replacement-cycle',platform:'Reddit',community:'r/NvidiaStock',date:'2026-12-29',ticker:'NVDA',title:'What happens when an accelerator buildout becomes a replacement cycle?',take:'A community forecast focuses on production ramp, replacement demand and customer financing. This is a model from an individual, not company guidance.',check:'Check accelerator shipments, product mix, financing exposure and free cash flow in disclosed results. Do not treat a community revenue forecast as a forecast from NVIDIA.',url:'https://www.reddit.com/r/NvidiaStock/comments/1yw5cvy/nvidia_20272030_forecasts_what_the_rubin_ramp/'},

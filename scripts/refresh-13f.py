@@ -4,7 +4,7 @@ must be reviewed before a manager's selection is updated."""
 import json, os, time, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 
-MANAGERS = {'berkshire-hathaway':'1067983','pershing-square':'2026053','appaloosa':'1656456','bridgewater':'1350694','tiger-global':'1167483','ark-investment':'1697748'}
+MANAGERS = {'berkshire-hathaway':'1067983','pershing-square':'2026053','appaloosa':'1656456','bridgewater':'1350694','tiger-global':'1167483','ark-investment':'1697748','gates-foundation':'1166559','coatue':'1135730'}
 last = 0.0
 def request(url):
     global last
@@ -13,7 +13,7 @@ def request(url):
         raise ValueError('Set SEC_CONTACT_EMAIL')
     time.sleep(max(0,1.1-(time.monotonic()-last)))
     last=time.monotonic()
-    req=urllib.request.Request(url,headers={'User-Agent':'Ticker Terrain research '+contact,'Accept':'application/json, application/xml, text/xml'})
+    req=urllib.request.Request(url,headers={'User-Agent':'TickerBets research '+contact,'Accept':'application/json, application/xml, text/xml'})
     with urllib.request.urlopen(req,timeout=25) as res:
         return res.read(30_000_001)
 def parse_table(raw):

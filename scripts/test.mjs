@@ -28,7 +28,13 @@ const preview=(process.env.WORKERS_CI==='1'||process.env.CF_PAGES==='1')&&!!bran
 const files=await walk('dist');let linkCount=0;
 for(const p of files){const html=await readFile(p,'utf8');assert(html.includes('<title>'));assert(html.includes('rel="canonical" href="'+expectedOrigin+'/'),p+' wrong canonical origin');if(preview)assert(html.includes('name="robots" content="noindex,follow"'),p+' preview must be noindex');for(const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)){let link=m[1],dest=join('dist',link);if(link.endsWith('/'))dest=join(dest,'index.html');await stat(dest).catch(()=>{throw Error(p+' broken internal link '+link)});linkCount++}}
 const data=JSON.parse(await readFile('dist/datasets/events.json','utf8'));assert(data.events.length>10);assert.equal(new Set(data.events.map(x=>x.id)).size,data.events.length);
-assert((await readFile('dist/investors/index.html','utf8')).includes('Berkshire Hathaway'));
+const investorHtml=await readFile('dist/investors/index.html','utf8');
+assert(investorHtml.includes('Berkshire Hathaway')&&investorHtml.includes('Gates Foundation Trust')&&investorHtml.includes('Coatue Management'));
+assert(managers.length>=8&&managers.flatMap(m=>m.positions).length>=100);
+assert.equal(managers.find(m=>m.id==='gates-foundation').positions.filter(p=>p.priorShares!=null).length,23);
+assert.equal(managers.find(m=>m.id==='coatue').positions.find(p=>p.ticker==='TSM').shares,9437369);
+assert(investorHtml.includes('id="investor-movement"')&&investorHtml.includes('class="overlap-list"'));
+assert((await readFile('dist/investors/gates-foundation/index.html','utf8')).includes('Prior information table'));
 const integrationHtml=await readFile('dist/integrations/index.html','utf8');
 for(const f of ['companies','contracts','holdings','filings'])assert(integrationHtml.includes(expectedOrigin+'/datasets/'+f+'.csv'));
 const sitemap=await readFile('dist/sitemap.xml','utf8');
@@ -39,6 +45,8 @@ assert((await readFile('dist/datasets/email-digest.gs','utf8')).includes(expecte
 const home=await readFile('dist/index.html','utf8');
 const directory=await readFile('dist/stocks/index.html','utf8');
 assert(home.includes('data-search-entry="home"')&&!home.includes('home-company-table'));
+assert.equal((home.match(/class="home-company"/g)||[]).length,12);
+assert(home.includes('data-carousel-next')&&home.includes('data-carousel-prev'));
 for(const t of themes){const expected=new Set(t.layers.flatMap(l=>l.slice(1)));const actual=[...directory.matchAll(/<tr class="company-row"[^>]*data-themes="([^"]*)"[^>]*data-ticker="([^"]*)"/g)].filter(m=>m[1].split(' ').includes(t.id)).map(m=>m[2]);assert.deepEqual(new Set(actual),expected,'Theme filter must match ecosystem '+t.id)}
 console.log('Passed data integrity, SEC selection fixtures, and '+linkCount+' internal link checks across '+files.length+' HTML files.');
 const logoManifest=JSON.parse(await readFile('data/logos.json','utf8'));
