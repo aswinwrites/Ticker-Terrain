@@ -1,0 +1,37 @@
+name: Refresh licensed daily closing-price snapshots
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 12 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: ticker-terrain-price-cache
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: vars.ENABLE_PRICE_REFRESH == 'true' && vars.PRICE_FEED_DISPLAY_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/refresh-prices.mjs
+        env:
+          ENABLE_PRICE_REFRESH: ${{ vars.ENABLE_PRICE_REFRESH }}
+          PRICE_FEED_DISPLAY_APPROVED: ${{ vars.PRICE_FEED_DISPLAY_APPROVED }}
+          PRICE_FEED_URL: ${{ secrets.PRICE_FEED_URL }}
+          PRICE_FEED_TOKEN: ${{ secrets.PRICE_FEED_TOKEN }}
+      - run: npm run build && npm test
+      - name: Commit validated snapshot
+        run: |
+          git config user.name "ticker-terrain-data[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/price-snapshots.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh licensed end-of-day prices"
+            git pull --rebase origin main
+            git push origin main
+          fi

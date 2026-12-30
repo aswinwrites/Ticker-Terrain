@@ -5,10 +5,11 @@ on:
     branches: [main]
     paths:
       - scripts/refresh-logos.mjs
+      - scripts/refresh-universe.py
       - data/logo-domains.json
       - .github/workflows/cache-logos.yml
   schedule:
-    - cron: '17 6 * * 1'
+    - cron: '17 6 * * *'
 permissions:
   contents: write
 concurrency:
@@ -17,22 +18,26 @@ concurrency:
 jobs:
   cache:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: python3 scripts/refresh-universe.py
       - run: node scripts/refresh-logos.mjs
+        env:
+          LOGO_CACHE_LIMIT: 300
       - run: npm run build && npm test
       - name: Commit cached marks
         run: |
           git config user.name "ticker-terrain-data[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/logos data/logos.json
+          git add src/logos data/logos.json data/logo-attempts.json data/universe.json
           if git diff --cached --quiet; then
             echo "No logo changes"
           else
             git commit -m "Cache company logos for editorial use"
+            git pull --rebase origin main
             git push origin main
           fi

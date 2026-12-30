@@ -42,9 +42,9 @@ console.log('Passed data integrity, SEC selection fixtures, and '+linkCount+' in
 const logoManifest=JSON.parse(await readFile('data/logos.json','utf8'));
 assert(Object.keys(logoManifest).length>=19);
 for(const [ticker,logo] of Object.entries(logoManifest)){
- assert(tickers.has(ticker));assert(logo.source.startsWith('https://'));
+ assert(/^[A-Z0-9.-]{1,12}$/.test(ticker));assert(logo.source.startsWith('https://'));
  const bytes=await readFile('dist/assets/logos/'+logo.file);assert(logo.file.endsWith('.svg')?bytes.toString().includes('<svg'):bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
- assert((await readFile('dist/stocks/'+ticker.toLowerCase()+'/index.html','utf8')).includes('/assets/logos/'+logo.file));
+ if(tickers.has(ticker))assert((await readFile('dist/stocks/'+ticker.toLowerCase()+'/index.html','utf8')).includes('/assets/logos/'+logo.file));
 }
 const themePage=await readFile('dist/themes/ai-infrastructure/index.html','utf8');
 assert(themePage.includes('id="value-chain"')&&themePage.includes('id="theme-company-table"'));
@@ -82,3 +82,14 @@ for(const choice of [null,'declined','accepted']){
  assert.equal(appended.length,choice==='accepted'?1:0,'GTM only loads for consent');
  if(choice==='accepted')assert.equal(appended[0].src,'https://www.googletagmanager.com/gtm.js?id=GTM-NBB8ZZL9');
 }
+
+const universe=JSON.parse(await readFile('dist/datasets/universe.json','utf8'));
+assert(universe.rows.filter(r=>r.sp500).length>=500);
+assert.equal(new Set(universe.rows.map(r=>r.ticker)).size,universe.rows.length);
+for(const r of universe.rows){if(r.logo)assert((await stat('dist'+r.logo)).isFile());}
+const market=await readFile('dist/markets/index.html','utf8');assert(market.includes('data-quote-symbol')&&market.includes('id="universe-results"'));
+const community=await readFile('dist/community/index.html','utf8');assert(community.includes('data-platform="hn"')&&community.includes('What to verify in disclosures'));
+const {mergePrices}=await import('./refresh-prices.mjs');
+const updated=mergePrices({rows:{}},{asOf:'2026-12-29',source:'Licensed fixture',prices:[{ticker:'NVDA',date:'2026-12-29',currency:'USD',close:100}]},new Set(['NVDA']),'2026-12-30');
+assert.equal(updated.rows.NVDA.close,100);
+assert.throws(()=>mergePrices({rows:{}},{asOf:'2026-12-29',source:'Fixture',prices:[{ticker:'NVDA',date:'2026-12-29',currency:'USD',close:-1}]},new Set(['NVDA']),'2026-12-30'));
