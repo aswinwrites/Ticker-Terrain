@@ -27,7 +27,7 @@ async function refresh(){
   const keys=['ticker/'+symbol,...(domain&&/^[a-z0-9.-]+$/.test(domain)?[domain]:[])];
   // Prefer catalog vectors, then provider raster versions, then the actual site
   // favicon (domain only). Explicitly reject generated name/wordmark tiles.
-  const requests=[...keys.map(k=>({url:'https://logoapi.sh/icon/'+k+'.svg?fallback=404',ext:'svg'})),...keys.map(k=>({url:'https://logoapi.sh/icon/'+k+'.png?size=128&fallback=404',ext:'png'})),...(keys.length>1?[{url:'https://logoapi.sh/'+domain+'.png?size=128',ext:'png',allowFavicon:true},{url:'https://logoapi.sh/icon/'+domain+'.svg',ext:'svg',allowFavicon:true}]:[])];
+  const requests=[...keys.map(k=>({url:'https://logoapi.sh/icon/'+k+'.svg?fallback=404',ext:'svg'})),...keys.map(k=>({url:'https://logoapi.sh/icon/'+k+'.png?size=128&fallback=404',ext:'png'})),...([{url:'https://logoapi.sh/ticker/'+symbol+'.png?size=128',ext:'png',allowFavicon:true},{url:'https://logoapi.sh/icon/ticker/'+symbol+'.svg',ext:'svg',allowFavicon:true}]),...(keys.length>1?[{url:'https://logoapi.sh/'+domain+'.png?size=128',ext:'png',allowFavicon:true},{url:'https://logoapi.sh/icon/'+domain+'.svg',ext:'svg',allowFavicon:true}]:[])];
   let success=false,transient=false;
   for(const {url,ext,allowFavicon} of requests){
    try{
