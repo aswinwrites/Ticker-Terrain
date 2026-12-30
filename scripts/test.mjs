@@ -65,3 +65,20 @@ const conflict=structuredClone(annualFixture);
 conflict.facts['us-gaap'].SalesRevenueNet=structuredClone(conflict.facts['us-gaap'].Revenues);
 conflict.facts['us-gaap'].SalesRevenueNet.units.USD[0].val=300000000;
 assert.equal(validatedAnnualRevenue(conflict,'USD','1','2026-12-30'),null);
+const analyticsJs=await readFile('dist/assets/analytics.js','utf8');
+assert(analyticsJs.includes('https://www.googletagmanager.com/gtm.js?id='));
+assert(analyticsJs.includes("window.gtag('consent', 'default'"));
+for(const p of files){
+ const html=await readFile(p,'utf8');
+ assert.equal((html.match(/data-container="GTM-NBB8ZZL9"/g)||[]).length,preview?0:1,p+' analytics container');
+ assert.equal((html.match(/data-analytics-consent/g)||[]).length,preview?0:1,p+' consent controls');
+}
+// Test consent gating without contacting Google or executing any remote tags.
+const {runInNewContext}=await import('node:vm');
+for(const choice of [null,'declined','accepted']){
+ const appended=[];
+ const window={};
+ runInNewContext(analyticsJs,{window,localStorage:{getItem:()=>choice},document:{currentScript:{dataset:{container:'GTM-NBB8ZZL9'}},createElement:()=>({}),head:{append:s=>appended.push(s)},addEventListener:()=>{}},Date,encodeURIComponent});
+ assert.equal(appended.length,choice==='accepted'?1:0,'GTM only loads for consent');
+ if(choice==='accepted')assert.equal(appended[0].src,'https://www.googletagmanager.com/gtm.js?id=GTM-NBB8ZZL9');
+}

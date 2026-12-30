@@ -58,3 +58,6 @@ Annual snapshots are fiscal-year data with reporting currencies and source links
 For Search Console, set the optional public build variable `GOOGLE_SITE_VERIFICATION` to the HTML-tag token (not the entire tag), redeploy, then verify the URL-prefix property and submit `sitemap.xml` in Search Console.
 
 The weekly **Refresh validated annual revenue** job (opt-in with `ENABLE_SEC_REFRESH=true` and private `SEC_CONTACT_EMAIL`) publishes only annual, comparable two-year consolidated revenue pairs from the same SEC filing and rejects conflicting tags. It fills missing coverage without overwriting editorial figures; unvalidated data, 13F changes and award candidates remain in the review queue. No live SEC requests are made by the static website.
+
+### Google Tag Manager
+Web container `GTM-NBB8ZZL9` is included in the shared production template using the current Google Tag Manager bootstrap after the visitor allows optional analytics. Preview builds exclude the container. Ad-related consent signals remain denied. In Google Tag Manager, create and publish the Google tag for the GA4 measurement ID and configure consent requirements for any additional tags; Tag Assistant testing requires clicking **Allow analytics** first.
