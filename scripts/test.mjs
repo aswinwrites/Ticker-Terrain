@@ -22,9 +22,20 @@ for(const m of managers){assert(m.table.startsWith('https://www.sec.gov/Archives
 for(const d of discussions){assert(tickers.has(d.ticker));assert(d.url.startsWith('https://'));assert(d.check&&d.take)}
 
 async function walk(dir){let files=[];for(const name of await readdir(dir)){const p=join(dir,name);if((await stat(p)).isDirectory())files.push(...await walk(p));else if(p.endsWith('.html'))files.push(p)}return files}
+const expectedOrigin=(process.env.SITE_ORIGIN||'https://ticker-terrain.aswinsampathkumar.workers.dev').replace(/\/$/,'');
+const branch=process.env.WORKERS_CI_BRANCH||process.env.CF_PAGES_BRANCH;
+const preview=(process.env.WORKERS_CI==='1'||process.env.CF_PAGES==='1')&&!!branch&&branch!=='main';
 const files=await walk('dist');let linkCount=0;
-for(const p of files){const html=await readFile(p,'utf8');assert(html.includes('<title>'));assert(html.includes('rel="canonical"'));for(const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)){let link=m[1],dest=join('dist',link);if(link.endsWith('/'))dest=join(dest,'index.html');await stat(dest).catch(()=>{throw Error(p+' broken internal link '+link)});linkCount++}}
+for(const p of files){const html=await readFile(p,'utf8');assert(html.includes('<title>'));assert(html.includes('rel="canonical" href="'+expectedOrigin+'/'),p+' wrong canonical origin');if(preview)assert(html.includes('name="robots" content="noindex,follow"'),p+' preview must be noindex');for(const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)){let link=m[1],dest=join('dist',link);if(link.endsWith('/'))dest=join(dest,'index.html');await stat(dest).catch(()=>{throw Error(p+' broken internal link '+link)});linkCount++}}
 const data=JSON.parse(await readFile('dist/datasets/events.json','utf8'));assert(data.events.length>10);assert.equal(new Set(data.events.map(x=>x.id)).size,data.events.length);
 assert((await readFile('dist/investors/index.html','utf8')).includes('Berkshire Hathaway'));
-assert((await readFile('dist/integrations/index.html','utf8')).includes('IMPORTDATA'));
+const integrationHtml=await readFile('dist/integrations/index.html','utf8');
+for(const f of ['companies','contracts','holdings','filings'])assert(integrationHtml.includes(expectedOrigin+'/datasets/'+f+'.csv'));
+const sitemap=await readFile('dist/sitemap.xml','utf8');
+for(const match of sitemap.matchAll(/<loc>(.*?)<\/loc>/g))assert(match[1].startsWith(expectedOrigin+'/'));
+const robots=await readFile('dist/robots.txt','utf8');
+assert(preview?robots.includes('Disallow: /\n'):robots.includes('Sitemap: '+expectedOrigin+'/sitemap.xml'));
+assert((await readFile('dist/datasets/email-digest.gs','utf8')).includes(expectedOrigin));
+const home=await readFile('dist/index.html','utf8');
+for(const t of themes){const expected=new Set(t.layers.flatMap(l=>l.slice(1)));const actual=[...home.matchAll(/<tr class="company-row"[^>]*data-themes="([^"]*)"[^>]*data-ticker="([^"]*)"/g)].filter(m=>m[1].split(' ').includes(t.id)).map(m=>m[2]);assert.deepEqual(new Set(actual),expected,'Theme filter must match ecosystem '+t.id)}
 console.log('Passed data integrity, SEC selection fixtures, and '+linkCount+' internal link checks across '+files.length+' HTML files.');

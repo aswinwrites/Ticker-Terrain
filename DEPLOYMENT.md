@@ -1,26 +1,25 @@
-# GitHub + Cloudflare Pages production
+# GitHub + Cloudflare Workers production
 
-The GitHub source repository is `aswinwrites/Ticker-Terrain`. Cloudflare Pages is the only production hosting target. No credentials, generated dist files or in-app deployment metadata belong in this public repository.
+The GitHub source repository is `aswinwrites/Ticker-Terrain`. Cloudflare is the only production host. The verified live site is https://ticker-terrain.aswinsampathkumar.workers.dev/ (Workers static assets). No credentials, generated dist files or in-app deployment metadata belong in this public repository.
 
-## Native Git integration (recommended)
+## Existing Workers deployment (recommended)
 
-1. In Cloudflare Dashboard, Workers & Pages → Create application → Pages → Import a Git repository. Select only `aswinwrites/Ticker-Terrain` and authorize the GitHub integration.
-2. Project name: `ticker-terrain` (or the available chosen name). Production branch `main`, framework None, root directory repository root.
-3. Build command: `npm run build && npm test`. Output directory: `dist`.
-4. Environment variables for production **and preview**: `NODE_VERSION=22`, `SITE_ORIGIN=https://actual-project.pages.dev` (replace with the real deployed origin). Optional: `LOGO_DEV_PUBLISHABLE_KEY=pk_...` after getting a Logo.dev account and confirming its free-plan terms. Use only the publishable key; the build enforces its prefix. The footer includes Logo.dev attribution.
-5. Deploy. Cloudflare will rebuild on pushes to main. Preview builds include noindex. After a custom domain is connected, update SITE_ORIGIN, set HTTPS and canonical redirects, then submit public sitemap.
+1. Cloudflare Dashboard → Compute → Workers & Pages → ticker-terrain → Settings → Build. If Git is not connected, connect only `aswinwrites/Ticker-Terrain`.
+2. Production branch: `main`. Root: repository root. Build command: `npm run build && npm test`. The generated static asset directory is `dist`. Preserve the deploy command/configuration that already serves the live Worker.
+3. Under **Settings → Build → Build variables and secrets**, set `SITE_ORIGIN=https://ticker-terrain.aswinsampathkumar.workers.dev` (or the eventual custom domain). The build also defaults to that verified production origin. Optional: `NODE_VERSION=22`, and `LOGO_DEV_PUBLISHABLE_KEY=pk_...` after confirming Logo.dev terms. Runtime environment variables alone do not affect static HTML.
+4. Build and deploy the latest commit. Production pushes to main should rebuild automatically when Workers Builds is connected. Branch previews use noindex. After attaching a custom domain, update SITE_ORIGIN and verify canonical URLs before submitting the sitemap.
 
 ## Verification
 
 - Home `/`, company `/stocks/nvda/`, biotech `/themes/biotech/`, physical AI `/themes/robotics/`.
 - `/investors/`, `/filings/`, `/markets/`, `/community/`, `/integrations/`, `/datasets/events.json`, `/feed.xml`, `/sitemap.xml`, custom 404.
 - Verify mobile navigation and external widget rendering from the public browser. The chart needs third-party provider access; no extraction of its data.
-- Verify all canonical URLs match the actual production site; if project name was changed the initially proposed URL isn't correct.
+- Verify all canonical URLs match the actual production site; including Google Sheets formulas and the Apps Script digest URL.
 - Enable Actions refresh with repo variable `ENABLE_SEC_REFRESH=true` and Actions secret `SEC_CONTACT_EMAIL` in GitHub Settings → Secrets and variables → Actions. Confirm scheduled output; no email, signup or alert triggers are created by this action.
-- In the event native Git integration does not trigger on an Actions-generated commit, create a scoped Cloudflare Pages deploy hook in the account, store as an encrypted Actions secret, and use it after a validated metadata update. Don't publish secret values.
+- In the event native Git integration does not trigger on an Actions-generated commit, use an account-authorized deploy trigger for the actual Workers project in the account, store as an encrypted Actions secret, and use it after a validated metadata update. Don't publish secret values.
 
-## Optional: direct Wrangler deployment via GitHub Actions (alternative only)
+## Legacy alternative: Cloudflare Pages Direct Upload (not used in production)
 
-Use the manual workflow if the account owner creates a Pages **Direct Upload** project instead of Git integration. Set repository variables `SITE_ORIGIN`, `CLOUDFLARE_PAGES_PROJECT` and Actions secrets `CLOUDFLARE_API_TOKEN` (only necessary Cloudflare Pages permission on selected account), `CLOUDFLARE_ACCOUNT_ID`. Run "Deploy static site via Wrangler" on main. Never run both native Git and direct upload on the same project; no secret should be sent through chat or committed.
+Do not use this manual workflow for the existing Workers deployment. It is retained only if the owner deliberately migrates to a Pages **Direct Upload** project. Set repository variables `SITE_ORIGIN`, `CLOUDFLARE_PAGES_PROJECT` and Actions secrets `CLOUDFLARE_API_TOKEN` (only necessary Cloudflare Pages permission on selected account), `CLOUDFLARE_ACCOUNT_ID`. Run "Deploy static site via Wrangler" on main. Never run both native Git and direct upload on the same project; no secret should be sent through chat or committed.
 
-References: [Cloudflare Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/), [static deploy guide](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/), [Wrangler direct upload](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/).
+References: [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/), [static deploy guide](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/), [Wrangler direct upload](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/).

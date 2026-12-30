@@ -22,11 +22,11 @@ npm test
 python3 scripts/test-13f.py
 ```
 
-Serve `dist/` from a local static server during development. Website deployment is **Cloudflare Pages only**. GitHub main is the source of truth; see [DEPLOYMENT.md](DEPLOYMENT.md).
+Serve `dist/` from a local static server during development. Website deployment is **Cloudflare only**, using Workers static assets in production. GitHub main is the source of truth; see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Low-cost architecture
 
-Static HTML pages and versioned JSON/MJS data. Cloudflare Pages builds from GitHub; the CDN serves static assets. No hosted server, authentication database, per-visit API calls or recurring market-data API expense. Generated `dist/` stays out of GitHub. Set the actual production URL as `SITE_ORIGIN` for canonical, feeds, sitemap and Sheets formulas. Preview branches are noindex.
+Static HTML pages and versioned JSON/MJS data. Cloudflare builds from GitHub; the CDN serves static assets. No hosted server, authentication database, per-visit API calls or recurring market-data API expense. Generated `dist/` stays out of GitHub. The current production URL is [ticker-terrain.aswinsampathkumar.workers.dev](https://ticker-terrain.aswinsampathkumar.workers.dev/). The build defaults to that origin; set `SITE_ORIGIN` explicitly when moving to a new domain. Canonicals, feeds, sitemap and Sheets formulas use it. Cloudflare Workers and Pages preview branches are noindex.
 
 TradingView provides its own widget data; availability and exchange delays vary. Logo.dev ticker logos can be enabled by adding the **publishable** key as `LOGO_DEV_PUBLISHABLE_KEY` in the build environment, with attribution. Without it, the site uses ticker monograms, never broken or guessed brand logos. No secret API keys in the browser. Provider permissions and pricing may change.
 
