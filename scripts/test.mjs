@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,readdir,stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {managers,discussions} from '../data/intelligence.mjs';
+import {researchArticles} from '../data/research.mjs';
 import {companies,deals,themes} from '../data/catalog.mjs';
 import {extractFilings,mergeFilings} from './refresh-filings.mjs';
 import {chooseAnnualFacts,recentFilings} from './refresh-sec.mjs';
@@ -35,6 +36,25 @@ assert.equal(managers.find(m=>m.id==='gates-foundation').positions.filter(p=>p.p
 assert.equal(managers.find(m=>m.id==='coatue').positions.find(p=>p.ticker==='TSM').shares,9437369);
 assert(investorHtml.includes('id="investor-movement"')&&investorHtml.includes('class="overlap-list"'));
 assert((await readFile('dist/investors/gates-foundation/index.html','utf8')).includes('Prior information table'));
+assert(researchArticles.length>=5);
+assert.equal(new Set(researchArticles.map(a=>a.id)).size,researchArticles.length);
+for(const a of researchArticles){
+ const html=await readFile('dist/research/'+a.id+'/index.html','utf8');
+ assert(a.sources.length>=3&&a.sources.every(s=>s.url.startsWith('https://')));
+ assert.equal((html.match(/id="source-\d+"/g)||[]).length,a.sources.length);
+ for(const section of a.sections){
+  for(const p of section.paragraphs)for(const n of p.refs)assert(n>=1&&n<=a.sources.length,'Bad research citation '+a.id);
+  if(section.table)for(const row of section.table.rows)assert.equal(row.length,section.table.columns.length);
+ }
+ for(const t of a.tickers)assert(tickers.has(t));
+ for(const m of html.matchAll(/href="#(source-\d+|section-\d+|article-sources)"/g))assert(html.includes('id="'+m[1]+'"'),'Broken article anchor '+a.id);
+ assert(a.sections.flatMap(sec=>sec.paragraphs.map(p=>p.text)).join(' ').split(/\s+/).length>=350);
+ assert(html.includes('rel="canonical" href="'+expectedOrigin+'/research/'+a.id+'/'));
+}
+const modProfile=await readFile('dist/stocks/mod/index.html','utf8');
+assert(modProfile.includes('Modexus Solutions')&&modProfile.includes('Samsung'));
+assert((await readFile('dist/themes/robotics/index.html','utf8')).includes('/research/publicly-traded-physical-ai-robotics-companies/'));
+assert((await readFile('dist/stocks/nvda/index.html','utf8')).includes('/research/ai-networking-arista-broadcom-nvidia/'));
 const integrationHtml=await readFile('dist/integrations/index.html','utf8');
 for(const f of ['companies','contracts','holdings','filings'])assert(integrationHtml.includes(expectedOrigin+'/datasets/'+f+'.csv'));
 const sitemap=await readFile('dist/sitemap.xml','utf8');

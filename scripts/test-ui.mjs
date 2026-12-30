@@ -71,6 +71,16 @@ try{
   assert(await page.locator('#investor-empty').isVisible());
   await page.locator('[data-investor-reset]').click();
   assert.equal(await results.count(),24);
+  await page.goto('http://127.0.0.1:8765/research/',{waitUntil:'networkidle'});
+  assert(await page.locator('.research-card').count()>=8);
+  await page.locator('.research-card[href="/research/ai-data-center-cooling-companies/"]').click();
+  assert((await page.locator('h1').textContent()).includes('data center cooling'));
+  assert.equal(await page.locator('.article-table tbody tr').count(),3);
+  assert(await page.locator('.article-sources li').count()>=5);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Research articles must not overflow viewport');
+  await page.screenshot({path:`ui-test-results/research-${width}.png`});
+  await page.locator('.article-citations a').first().click();
+  assert(await page.locator('.article-sources li:target').count()===1);
   await page.goto('http://127.0.0.1:8765/community/',{waitUntil:'networkidle'});
   const decline=page.locator('[data-analytics-decline]');if(await decline.isVisible())await decline.click();
   assert(await page.locator('.signal-card:visible').count()>=9);
