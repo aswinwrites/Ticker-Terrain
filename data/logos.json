@@ -112,5 +112,113 @@
     "source": "https://github.com/logoapi/logo-api/blob/main/official/tickers/AXP.svg",
     "license": "Referential use; unmodified official mark",
     "sha": "342bab5b7fc5635cfdbbba53e374093414da4a04"
+  },
+  "ASML": {
+    "file": "asml.svg",
+    "source": "https://logoapi.sh/icon/asml.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "4ee04dee07fccc42d280099e2739ed8e4f70d7aa32ca41e60152a45119f01092"
+  },
+  "ANET": {
+    "file": "anet.svg",
+    "source": "https://logoapi.sh/icon/ticker/ANET.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "5e7d74fd5cd84e7b2f7daf5253d93e40cb4707419e2718f536f822bed5bac5b9"
+  },
+  "RKLB": {
+    "file": "rklb.svg",
+    "source": "https://logoapi.sh/icon/rocketlabusa.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "0cd08e087541aac41a251102a56c715b20837dcc2df92d9d43c28bb6a6fa2313"
+  },
+  "PLTR": {
+    "file": "pltr.svg",
+    "source": "https://logoapi.sh/icon/palantir.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "379b1670f0543488b53a6b7bb025ade238d82256d96b300c60ef0d63d0a52c1f"
+  },
+  "CEG": {
+    "file": "ceg.svg",
+    "source": "https://logoapi.sh/icon/ticker/CEG.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "ae1c43bc93950c5a6f555307bd35929a19c307c9b8e409f3cc31995d4337a81b"
+  },
+  "AMAT": {
+    "file": "amat.svg",
+    "source": "https://logoapi.sh/icon/appliedmaterials.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "dd08c13d6c3e5c50940fa39119962e2d949174a815b7cf90434985076b416b1a"
+  },
+  "LRCX": {
+    "file": "lrcx.svg",
+    "source": "https://logoapi.sh/icon/lamresearch.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "b1ea21a18a2fe75cd1ada5c9efe9e0770e0a919f4ed735ecd0bb82a5ac983c8e"
+  },
+  "DELL": {
+    "file": "dell.svg",
+    "source": "https://logoapi.sh/icon/dell.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "6f30c36cf1dc9e766d609971b19d29110a700c3f366e615e29917ca160ea81a4"
+  },
+  "SMCI": {
+    "file": "smci.svg",
+    "source": "https://logoapi.sh/icon/ticker/SMCI.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "5e2a6721ffe941569f088b0c825eb1c8df9c7ae243a0127a1a48c5d1d7915b2f"
+  },
+  "ROK": {
+    "file": "rok.svg",
+    "source": "https://logoapi.sh/icon/ticker/ROK.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "645a216aa84396ccd5e0464df0bca57b5f51b25b1a8778091cf5adf559eade9c"
+  },
+  "GILD": {
+    "file": "gild.svg",
+    "source": "https://logoapi.sh/icon/gilead.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "1e656fd00d6baa8ecf17a1b286a01fd54cd0aed04b5c4f1b0cf9967149ed759e"
+  },
+  "ILMN": {
+    "file": "ilmn.svg",
+    "source": "https://logoapi.sh/icon/illumina.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "aaefd972d135017d79b4e3158902e1d99b354b90bbc1cfe3960a71e19c1f980f"
+  },
+  "AMZN": {
+    "file": "amzn.svg",
+    "source": "https://logoapi.sh/icon/amazon.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "e795f15c5754f045f4da8efbfb8210023cc160bb21b40b32db63ed231fb19926"
+  },
+  "VST": {
+    "file": "vst.svg",
+    "source": "https://logoapi.sh/icon/ticker/VST.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "6643e3b755d2b2f022978c768e6bfd02e31006670fc322077c947cc8d5a3ec7b"
+  },
+  "NEE": {
+    "file": "nee.svg",
+    "source": "https://logoapi.sh/icon/nexteraenergy.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "4c2034e2fca10f0dfd80b40471c4c008fd3e6cb9d7d2bf0b66752ce2b4085128"
+  },
+  "FTNT": {
+    "file": "ftnt.svg",
+    "source": "https://logoapi.sh/icon/ticker/FTNT.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "85ff901de34906d60ee2af4d95af7e29efc13a582954e76fa12e754354efb34f"
+  },
+  "QBTS": {
+    "file": "qbts.svg",
+    "source": "https://logoapi.sh/icon/dwavesys.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "d45f31829502f9c91847ebc2ec00ff4e03924cbbd2a291a9cf47521f980f99e3"
+  },
+  "RTX": {
+    "file": "rtx.svg",
+    "source": "https://logoapi.sh/icon/rtx.com.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "sha256": "d657728458986ac7d3d2896dbfa22546ce2df583cd3f352178fcc6a8b2953532"
   }
 }
