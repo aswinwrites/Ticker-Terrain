@@ -50,3 +50,11 @@ Data sources: [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-p
 ## Product growth
 
 Start with public domain, Search Console/Bing and technical validation; publish evergreen company pages only when useful. Add original company profiles, transparent contract details, 13F quarter updates, biotech trial timelines and original visual ecosystem maps. Repurpose high-quality sourced notes for Instagram/YouTube. Track search clicks and repeat usage. Build an opt-in newsletter once there is organic demand.
+
+### Logo cache and refreshed editorial design
+Company marks are locally served from `src/logos/` when cached. The manifest records provenance, and the site exposes it at `/datasets/logo-sources.json`. The cache job fetches missing ticker/domain marks from LogoAPI, rejecting generated fallback responses and unsupported SVGs. No paid key is necessary. Marks are used as identification, not endorsement; unresolved logos retain their ticker label. Run the **Cache company logos** GitHub workflow manually if needed. If a bot-generated commit doesn't trigger Cloudflare's Git integration, retry deployment of the latest main commit in the Cloudflare Workers dashboard.
+
+Annual snapshots are fiscal-year data with reporting currencies and source links, not live values. Newly reviewed snapshots live in `data/fundamentals.mjs`.
+For Search Console, set the optional public build variable `GOOGLE_SITE_VERIFICATION` to the HTML-tag token (not the entire tag), redeploy, then verify the URL-prefix property and submit `sitemap.xml` in Search Console.
+
+The weekly **Refresh validated annual revenue** job (opt-in with `ENABLE_SEC_REFRESH=true` and private `SEC_CONTACT_EMAIL`) publishes only annual, comparable two-year consolidated revenue pairs from the same SEC filing and rejects conflicting tags. It fills missing coverage without overwriting editorial figures; unvalidated data, 13F changes and award candidates remain in the review queue. No live SEC requests are made by the static website.

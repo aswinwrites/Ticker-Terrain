@@ -4,7 +4,7 @@ must be reviewed before a manager's selection is updated."""
 import json, os, time, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 
-MANAGERS = {'berkshire-hathaway':'1067983','pershing-square':'2026053','appaloosa':'1656456','bridgewater':'1350694'}
+MANAGERS = {'berkshire-hathaway':'1067983','pershing-square':'2026053','appaloosa':'1656456','bridgewater':'1350694','tiger-global':'1167483','ark-investment':'1697748'}
 last = 0.0
 def request(url):
     global last

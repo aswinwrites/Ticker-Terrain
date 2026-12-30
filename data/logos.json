@@ -1,0 +1,116 @@
+{
+  "NVDA": {
+    "file": "nvda.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/NVDA.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "83a224a2e8990d46577e6d919843a181da864d50"
+  },
+  "AMD": {
+    "file": "amd.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/AMD.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "3e8d645ad21eea104bcde878c2cfb922657c57c5"
+  },
+  "AVGO": {
+    "file": "avgo.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/AVGO.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "fdf2bbd93cdd7b825c4cee107371476eb41f5469"
+  },
+  "MU": {
+    "file": "mu.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/MU.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "366b489d06ae337bc4d98a1e045e87fbf09204ad"
+  },
+  "TSM": {
+    "file": "tsm.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/TSM.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "aa0504eccdc872d489a4eb5edb360472b7b50cb3"
+  },
+  "CRWV": {
+    "file": "crwv.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/CRWV.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "0a73607f75a7f2d7e90223fdf3c3abc5f65b0d31"
+  },
+  "TSLA": {
+    "file": "tsla.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/official/tickers/TSLA.svg",
+    "license": "Referential use; unmodified official mark",
+    "sha": "037c6765120cb07e6d8194e6d5f80aed851a32be"
+  },
+  "MSFT": {
+    "file": "msft.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/MSFT.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "a00a1ca6c1fce79dd207d90e65378cc0c88dcba7"
+  },
+  "GOOGL": {
+    "file": "googl.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/GOOGL.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "05d397a8c5d23e01e6eb776a36dcf7259449b4ab"
+  },
+  "META": {
+    "file": "meta.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/META.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "5ed04cb16db02a08f0555a500f9677664c3440b6"
+  },
+  "ORCL": {
+    "file": "orcl.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/ORCL.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "8bda415cbcc23eeb4d8b2326a3fe82a6d1faad96"
+  },
+  "SNOW": {
+    "file": "snow.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/SNOW.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "6fd7525d6598d096a89b6988317b2bf68a3af4b5"
+  },
+  "AAPL": {
+    "file": "aapl.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/AAPL.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "2bb95de7442da1a2997280aaf0e0aa58c78ba9d1"
+  },
+  "NFLX": {
+    "file": "nflx.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/NFLX.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "43fd96dacc76429e13b33e9c350971442141821e"
+  },
+  "PANW": {
+    "file": "panw.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/official/tickers/PANW.svg",
+    "license": "Referential use; unmodified official mark",
+    "sha": "c2e44858e10288d86c6db5b7e895bdbc93bbfc4a"
+  },
+  "NET": {
+    "file": "net.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/NET.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "de28d95883979f26b541d550eb505117e97cce12"
+  },
+  "V": {
+    "file": "v.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/V.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "8c7a65e0555b043a1682a8647dee0aad5c6d7162"
+  },
+  "MA": {
+    "file": "ma.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/tickers/MA.svg",
+    "license": "CC0 source; brand trademark retained",
+    "sha": "5c23ac0f168f0d7d11353436e75acc87213e5266"
+  },
+  "AXP": {
+    "file": "axp.svg",
+    "source": "https://github.com/logoapi/logo-api/blob/main/official/tickers/AXP.svg",
+    "license": "Referential use; unmodified official mark",
+    "sha": "342bab5b7fc5635cfdbbba53e374093414da4a04"
+  }
+}

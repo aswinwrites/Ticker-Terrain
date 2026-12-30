@@ -39,3 +39,29 @@ assert((await readFile('dist/datasets/email-digest.gs','utf8')).includes(expecte
 const home=await readFile('dist/index.html','utf8');
 for(const t of themes){const expected=new Set(t.layers.flatMap(l=>l.slice(1)));const actual=[...home.matchAll(/<tr class="company-row"[^>]*data-themes="([^"]*)"[^>]*data-ticker="([^"]*)"/g)].filter(m=>m[1].split(' ').includes(t.id)).map(m=>m[2]);assert.deepEqual(new Set(actual),expected,'Theme filter must match ecosystem '+t.id)}
 console.log('Passed data integrity, SEC selection fixtures, and '+linkCount+' internal link checks across '+files.length+' HTML files.');
+const logoManifest=JSON.parse(await readFile('data/logos.json','utf8'));
+assert(Object.keys(logoManifest).length>=19);
+for(const [ticker,logo] of Object.entries(logoManifest)){
+ assert(tickers.has(ticker));assert(logo.source.startsWith('https://'));
+ assert((await readFile('dist/assets/logos/'+logo.file,'utf8')).includes('<svg'));
+ assert((await readFile('dist/stocks/'+ticker.toLowerCase()+'/index.html','utf8')).includes('/assets/logos/'+logo.file));
+}
+const themePage=await readFile('dist/themes/ai-infrastructure/index.html','utf8');
+assert(themePage.includes('id="value-chain"')&&themePage.includes('id="theme-company-table"'));
+assert(companies.filter(c=>c.revenue!==null).length>=23);
+assert(managers.some(m=>m.id==='tiger-global')&&managers.some(m=>m.id==='ark-investment'));
+const {validSvg}=await import('./refresh-logos.mjs');
+assert(validSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><path d="M0 0"/></svg>'));
+assert(!validSvg('<svg><script>alert(1)</script></svg>'));
+assert(!validSvg('<svg><image href="https://example.com/track"/></svg>'));
+const {validatedAnnualRevenue}=await import('./refresh-sec.mjs');
+const annualFixture={facts:{'us-gaap':{Revenues:{units:{USD:[
+ {form:'10-K',val:200000000,start:'2025-01-01',end:'2025-12-31',filed:'2026-02-15',accn:'0000000001-26-000001'},
+ {form:'10-K',val:100000000,start:'2024-01-01',end:'2024-12-31',filed:'2026-02-15',accn:'0000000001-26-000001'}
+]}}}}};
+assert.equal(validatedAnnualRevenue(annualFixture,'USD','1','2026-12-30').revenue,200);
+assert.equal(validatedAnnualRevenue(annualFixture,'USD','1','2026-12-30').growth,100);
+const conflict=structuredClone(annualFixture);
+conflict.facts['us-gaap'].SalesRevenueNet=structuredClone(conflict.facts['us-gaap'].Revenues);
+conflict.facts['us-gaap'].SalesRevenueNet.units.USD[0].val=300000000;
+assert.equal(validatedAnnualRevenue(conflict,'USD','1','2026-12-30'),null);

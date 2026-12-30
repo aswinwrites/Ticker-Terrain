@@ -4,6 +4,30 @@ const base='https://www.sec.gov/Archives/edgar/data/';
 const sources=(cik,accession,table)=>({filing:base+cik+'/'+accession.replace(/-/g,'')+'/'+accession+'-index.html',table:base+cik+'/'+accession.replace(/-/g,'')+'/xslForm13F_X02/'+table});
 const position=(ticker,issuer,cusip,shares,value,priorShares=null)=>({ticker,issuer,cusip,shares,value,priorShares});
 export const managers=[
+ {id:'tiger-global',name:'Tiger Global Management',cik:'1167483',period:'2026-09-30',filed:'2026-11-16',...sources('1167483','0000919574-26-008062','infotable.xml'),positions:[
+ position('AMD','Advanced Micro Devices','007903107',674727,412770990),
+ position('GOOGL','Alphabet Class A','02079K305',3349218,1152398929),
+ position('AMZN','Amazon','023135106',9279060,2311877799),
+ position('AMAT','Applied Materials','038222105',1201364,614353522),
+ position('AVGO','Broadcom','11135F101',1754062,616009034),
+ position('GEV','GE Vernova','36828A101',579294,550613154),
+ position('LRCX','Lam Research','512807306',2193339,720533795),
+ position('META','Meta Platforms','30303M102',2248337,1630449026),
+ position('MSFT','Microsoft','594918104',2266913,1162699678),
+ position('NVDA','NVIDIA','67066G104',12000000,2740560000),
+ position('TSM','Taiwan Semiconductor Manufacturing ADR','874039100',3133924,1429664790),
+ position('UBER','Uber Technologies','90353T100',151178,10357205)
+ ]},
+ {id:'ark-investment',name:'ARK Investment Management',cik:'1697748',period:'2026-09-30',filed:'2026-11-13',...sources('1697748','0001104659-26-126785','infotable.xml'),positions:[
+ position('AVAV','AeroVironment','008073108',624362,88796764),
+ position('GOOG','Alphabet Class C','02079K107',1022923,348550865),
+ position('AMZN','Amazon','023135106',1697749,422994246),
+ position('ISRG','Intuitive Surgical','46120E602',74399,30252865),
+ position('IRDM','Iridium Communications','46269C102',79876,3826060),
+ position('TER','Teradyne','880770102',646911,259353089),
+ position('TSLA','Tesla','88160R101',3371681,1196306136)
+ ]},
+
  {id:'berkshire-hathaway',name:'Berkshire Hathaway',cik:'1067983',period:'2026-09-30',filed:'2026-11-16',...sources('1067983','0001193125-26-463399','60471.xml'),positions:[
  position('AAPL','Apple','037833100',227917808,75901188420),
  position('AXP','American Express','025816109',151610700,46104813870),
