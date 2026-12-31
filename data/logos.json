@@ -18675,5 +18675,40 @@
     "license": "Editorial identification per LogoAPI terms; trademark rights retained",
     "kind": "Company website favicon",
     "sha256": "2a0e5b10a6154123c84274ee2e464b20c7385eb834de32b1640689500e68e069"
+  },
+  "ATTO": {
+    "file": "atto.png",
+    "source": "https://logoapi.sh/ticker/ATTO.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "285e3257a26d4e58eb5ed1dfec20daa91c3c6c426fc8f75afd90bb1eecbd1030"
+  },
+  "BLLN": {
+    "file": "blln.png",
+    "source": "https://logoapi.sh/ticker/BLLN.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "763fb9cb5767f4f0965437f027df7bfff071df8c124e665c6ab5fd049d4ce551"
+  },
+  "BLNK": {
+    "file": "blnk.png",
+    "source": "https://logoapi.sh/ticker/BLNK.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "3a225ca207b473037f22ebc8b0a0f668981ff66d4e2e542968c6ff9da41d8a44"
+  },
+  "BSP": {
+    "file": "bsp.png",
+    "source": "https://logoapi.sh/ticker/BSP.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "342ee82415623ed4e7b25185fbb88b8bc19f7f8730fce0eb9185b8a088b65783"
+  },
+  "BVC": {
+    "file": "bvc.png",
+    "source": "https://logoapi.sh/ticker/BVC.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "b1ec2193b95b82823b8fdb0a0d99fb88f02e6eb4fad742e931e50dde563a402a"
   }
 }
