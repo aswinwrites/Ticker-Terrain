@@ -18710,5 +18710,54 @@
     "license": "Editorial identification per LogoAPI terms; trademark rights retained",
     "kind": "Company website favicon",
     "sha256": "b1ec2193b95b82823b8fdb0a0d99fb88f02e6eb4fad742e931e50dde563a402a"
+  },
+  "CAE": {
+    "file": "cae.png",
+    "source": "https://logoapi.sh/ticker/CAE.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "b9afc3aaf21b2d878a3fb082b4ba4c62606b8a13f7be142e3aacf81c3a8003a7"
+  },
+  "CALM": {
+    "file": "calm.png",
+    "source": "https://logoapi.sh/ticker/CALM.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "7929d637380e7065bc8d8dffad3bacd78329a61416e2145e9d3b00398d84c29c"
+  },
+  "CBRS": {
+    "file": "cbrs.svg",
+    "source": "https://logoapi.sh/icon/ticker/CBRS.svg?fallback=404",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company mark",
+    "sha256": "8084fe140496f5713880293f8e4f585e88b2c720baa1b290213116e3db4e210a"
+  },
+  "CGEM": {
+    "file": "cgem.png",
+    "source": "https://logoapi.sh/ticker/CGEM.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "57ba59ae5765c134a4ca6b230b2112e453e2bafbe3c74b87db186e7f916a22f9"
+  },
+  "CIGI": {
+    "file": "cigi.png",
+    "source": "https://logoapi.sh/ticker/CIGI.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "6c0a052a50cc5a7881b256818e6808178b6d611737aaa97104a9cfb87ae61cd4"
+  },
+  "CLMT": {
+    "file": "clmt.png",
+    "source": "https://logoapi.sh/ticker/CLMT.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "ad941334c5e21140ce1816546894e00a1646ae52b71b8d3e9858ae46a27e1dcd"
+  },
+  "COKE": {
+    "file": "coke.png",
+    "source": "https://logoapi.sh/ticker/COKE.png?size=128",
+    "license": "Editorial identification per LogoAPI terms; trademark rights retained",
+    "kind": "Company website favicon",
+    "sha256": "3be2dd776268375277a3d1fa901b9833950ad4eec23466e7a9d782a31d3d7415"
   }
 }
